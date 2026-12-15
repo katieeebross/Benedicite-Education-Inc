@@ -53,14 +53,14 @@ const FALLBACK_SECTIONS = [
   }
 ];
 
-/* Coordinates for floating hover tooltip over each region */
+/* Coordinates for floating hover callout over each region */
 const HOVER_CALLOUT_POSITIONS = {
-  'our-story': { top: '12%', left: '28%' },
-  programs: { top: '12%', left: '72%' },
-  'learning-maps': { top: '42%', left: '50%' },
-  'student-life': { top: '52%', left: '25%' },
-  resources: { top: '52%', left: '75%' },
-  admissions: { top: '76%', left: '50%' }
+  'our-story': { top: '10%', left: '28%' },
+  programs: { top: '10%', left: '72%' },
+  'learning-maps': { top: '40%', left: '50%' },
+  'student-life': { top: '53%', left: '24%' },
+  resources: { top: '53%', left: '76%' },
+  admissions: { top: '79%', left: '50%' }
 };
 
 function BotanicalMosaicBranch({ mirror = false }) {
@@ -109,49 +109,55 @@ function BotanicalMosaicBranch({ mirror = false }) {
   );
 }
 
-/* Crisp SVG Pill Button Label placed at each cluster's coordinates */
-function MosaicPillLabel({ x, y, width, label, isHighlighted }) {
-  const height = 26;
+/* Integrated Stained-Glass Typography with subtle lead outline & gold accent */
+function IntegratedMosaicLabel({ x, y, lines, isHighlighted, rotate = 0 }) {
   return (
     <g
+      transform={`translate(${x}, ${y}) rotate(${rotate})`}
       style={{
         pointerEvents: 'none',
-        transition: 'transform 0.25s ease',
-        transform: isHighlighted ? 'translateY(-2px)' : 'translateY(0)'
+        transition: 'transform 0.25s ease'
       }}
     >
-      {/* Soft drop shadow */}
-      <rect
-        x={x - width / 2}
-        y={y - height / 2 + 2}
-        width={width}
-        height={height}
-        rx={height / 2}
-        fill="rgba(13, 43, 69, 0.35)"
+      {/* Translucent dark stained-glass backing glow for crisp legibility */}
+      <ellipse
+        cx="0"
+        cy={lines.length > 1 ? 2 : -1}
+        rx={lines.length > 1 ? 42 : 46}
+        ry={lines.length > 1 ? 21 : 15}
+        fill={isHighlighted ? 'rgba(13, 47, 74, 0.72)' : 'rgba(13, 47, 74, 0.44)'}
+        stroke={isHighlighted ? '#F6C84C' : 'rgba(250, 247, 240, 0.35)'}
+        strokeWidth={isHighlighted ? '1.5' : '0.8'}
       />
-      {/* High-contrast cream/gold pill body */}
-      <rect
-        x={x - width / 2}
-        y={y - height / 2}
-        width={width}
-        height={height}
-        rx={height / 2}
-        fill={isHighlighted ? '#D99B26' : '#FAF7F0'}
-        stroke={isHighlighted ? '#FAF7F0' : '#145374'}
-        strokeWidth={isHighlighted ? '2' : '1.5'}
-      />
-      {/* Button Label + Right Chevron */}
-      <text
-        x={x}
-        y={y + 4}
-        textAnchor="middle"
-        fill={isHighlighted ? '#1C2B33' : '#103D56'}
-        fontSize="11.5"
-        fontWeight="800"
-        letterSpacing="0.02em"
-      >
-        {label} ›
-      </text>
+
+      {lines.map((line, index) => {
+        const yOffset =
+          lines.length === 1
+            ? 4
+            : index === 0
+            ? -3
+            : 12;
+        return (
+          <text
+            key={index}
+            x="0"
+            y={yOffset}
+            textAnchor="middle"
+            fill={isHighlighted ? '#F9D978' : '#FAF7F0'}
+            fontSize="12.5"
+            fontWeight="800"
+            letterSpacing="0.04em"
+            style={{
+              paintOrder: 'stroke',
+              stroke: 'rgba(10, 35, 56, 0.85)',
+              strokeWidth: '2.5px',
+              strokeLinejoin: 'round'
+            }}
+          >
+            {line}
+          </text>
+        );
+      })}
     </g>
   );
 }
@@ -192,13 +198,22 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
       },
       className: 'cursor-pointer transition-all duration-300 focus:outline-none',
       style: {
-        opacity: isDimmed ? 0.55 : 1,
+        opacity: isDimmed ? 0.45 : 1,
         filter: isHighlighted
-          ? 'brightness(1.1) drop-shadow(0px 5px 12px rgba(20,83,116,0.32))'
+          ? 'brightness(1.14) drop-shadow(0px 6px 14px rgba(20,83,116,0.36))'
           : 'none',
-        transform: isHighlighted ? 'scale(1.018)' : 'scale(1)',
+        transform: isHighlighted ? 'scale(1.022)' : 'scale(1)',
         transformOrigin: '340px 210px'
       }
+    };
+  };
+
+  const getTileStrokeProps = (sectionId) => {
+    const isHighlighted = isSectionHighlighted(sectionId);
+    return {
+      stroke: isHighlighted ? '#F6C84C' : '#FAF7F0',
+      strokeWidth: isHighlighted ? '2.2' : '1.4',
+      strokeLinejoin: 'round'
     };
   };
 
@@ -221,7 +236,7 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
           Interactive Mosaic Map
         </span>
         <span className="text-[11px] font-semibold text-be-ocean">
-          Click any section pill to explore
+          Select any mosaic cluster
         </span>
       </div>
 
@@ -234,7 +249,7 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
           >
             <div className="bg-be-oceanDark/95 text-be-cream backdrop-blur-md border-2 border-be-gold shadow-xl rounded-2xl px-3.5 py-2 text-center min-w-[175px] max-w-[225px]">
               <p className="text-[10px] font-bold uppercase tracking-widest text-be-goldLight">
-                Explore Section
+                Open Page →
               </p>
               <p className="font-editorial font-bold text-sm sm:text-base text-white leading-tight mt-0.5">
                 {hoveredDetails.title}
@@ -253,26 +268,50 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
           aria-label="Interactive Benedicite Education Stained-Glass Mosaic Heart Navigation"
         >
           <defs>
-            <linearGradient id="stoneOcean" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#0D4F8B" />
-              <stop offset="55%" stopColor="#166EB5" />
-              <stop offset="100%" stopColor="#1D88C9" />
-            </linearGradient>
-            <linearGradient id="stoneOceanDeep" x1="1" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#0B4375" />
-              <stop offset="100%" stopColor="#1976B8" />
-            </linearGradient>
-            <linearGradient id="stoneTeal" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#128A96" />
-              <stop offset="50%" stopColor="#23A8AC" />
-              <stop offset="100%" stopColor="#46BFC0" />
-            </linearGradient>
-            <linearGradient id="stoneSage" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0%" stopColor="#287B58" />
-              <stop offset="55%" stopColor="#439C6E" />
-              <stop offset="100%" stopColor="#6BB583" />
+            {/* Distinct Palette Gradients for Each of the 6 Heart Regions */}
+            {/* 1. Our Story: Deep Royal Ocean Blue */}
+            <linearGradient id="stoneOurStory" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#0C4A7E" />
+              <stop offset="55%" stopColor="#1463A3" />
+              <stop offset="100%" stopColor="#1D7CC2" />
             </linearGradient>
 
+            {/* 2. Programs: Deep Forest & Emerald Teal */}
+            <linearGradient id="stonePrograms" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#1E685C" />
+              <stop offset="55%" stopColor="#2E7D6B" />
+              <stop offset="100%" stopColor="#439B84" />
+            </linearGradient>
+
+            {/* 3. Learning Maps: Luminous Sage & Jade */}
+            <linearGradient id="stoneLearningMaps" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stopColor="#358863" />
+              <stop offset="55%" stopColor="#4FA379" />
+              <stop offset="100%" stopColor="#72BD91" />
+            </linearGradient>
+
+            {/* 4. Student Life: Vibrant Turquoise & Aqua */}
+            <linearGradient id="stoneStudentLife" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#117D8E" />
+              <stop offset="50%" stopColor="#219EA8" />
+              <stop offset="100%" stopColor="#46B8BD" />
+            </linearGradient>
+
+            {/* 5. Resources: Coastal Cerulean & Teal-Blue */}
+            <linearGradient id="stoneResources" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#156B8C" />
+              <stop offset="55%" stopColor="#2286A6" />
+              <stop offset="100%" stopColor="#3DA4BD" />
+            </linearGradient>
+
+            {/* 6. Admissions: Rich Midnight Ocean & Sapphire */}
+            <linearGradient id="stoneAdmissions" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#0A3E6B" />
+              <stop offset="55%" stopColor="#125891" />
+              <stop offset="100%" stopColor="#1A73B5" />
+            </linearGradient>
+
+            {/* Leaf & Berry Gradients */}
             <linearGradient id="leafSageBlue" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#5AA882" />
               <stop offset="100%" stopColor="#187BA0" />
@@ -299,109 +338,103 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
           <BotanicalMosaicBranch mirror={false} />
           <BotanicalMosaicBranch mirror={true} />
 
-          {/* REGION 1: OUR STORY */}
+          {/* REGION 1: OUR STORY (Top-Left Lobe — Ocean Blue) */}
           <g {...getRegionProps('our-story')}>
             <title>Our Story — The heart behind BE</title>
-            <path d="M276 42 C256 36, 236 40, 220 50 L236 86 L282 76 Z" fill="url(#stoneOcean)" />
-            <path d="M284 44 L318 68 L302 98 L288 78 Z" fill="url(#stoneTeal)" />
-            <path d="M212 56 C192 70, 178 90, 172 112 L212 122 L228 92 Z" fill="url(#stoneOceanDeep)" />
-            <path d="M236 94 L278 84 L286 116 L246 130 Z" fill="url(#stoneSage)" />
-            <path d="M292 86 L326 110 L312 142 L292 120 Z" fill="url(#stoneTeal)" />
-            <path d="M170 120 C166 142, 168 164, 174 184 L214 176 L210 130 Z" fill="url(#stoneTeal)" />
-            <path d="M218 132 L246 138 L254 176 L220 174 Z" fill="url(#stoneOcean)" />
-            <MosaicPillLabel
-              x={232}
-              y={110}
-              width={94}
-              label="Our Story"
+            <path d="M276 42 C256 36, 236 40, 220 50 L236 86 L282 76 Z" fill="url(#stoneOurStory)" {...getTileStrokeProps('our-story')} />
+            <path d="M284 44 L318 68 L302 98 L288 78 Z" fill="url(#stoneOurStory)" {...getTileStrokeProps('our-story')} />
+            <path d="M212 56 C192 70, 178 90, 172 112 L212 122 L228 92 Z" fill="url(#stoneOurStory)" {...getTileStrokeProps('our-story')} />
+            <path d="M236 94 L278 84 L286 116 L246 130 Z" fill="url(#stoneOurStory)" {...getTileStrokeProps('our-story')} />
+            <path d="M292 86 L326 110 L312 142 L292 120 Z" fill="url(#stoneOurStory)" {...getTileStrokeProps('our-story')} />
+            <path d="M170 120 C166 142, 168 164, 174 184 L214 176 L210 130 Z" fill="url(#stoneOurStory)" {...getTileStrokeProps('our-story')} />
+            <path d="M218 132 L246 138 L254 176 L220 174 Z" fill="url(#stoneOurStory)" {...getTileStrokeProps('our-story')} />
+            <IntegratedMosaicLabel
+              x={236}
+              y={112}
+              lines={['Our Story']}
               isHighlighted={isSectionHighlighted('our-story')}
             />
           </g>
 
-          {/* REGION 2: PROGRAMS */}
+          {/* REGION 2: PROGRAMS (Top-Right Lobe — Forest Teal) */}
           <g {...getRegionProps('programs')}>
             <title>Programs — Every learner has a unique path</title>
-            <path d="M404 42 C424 36, 444 40, 460 50 L444 86 L398 76 Z" fill="url(#stoneOceanDeep)" />
-            <path d="M396 44 L362 68 L378 98 L392 78 Z" fill="url(#stoneTeal)" />
-            <path d="M468 56 C488 70, 502 90, 508 112 L468 122 L452 92 Z" fill="url(#stoneOcean)" />
-            <path d="M444 94 L402 84 L394 116 L434 130 Z" fill="url(#stoneSage)" />
-            <path d="M388 86 L354 110 L368 142 L388 120 Z" fill="url(#stoneOcean)" />
-            <path d="M510 120 C514 142, 512 164, 506 184 L466 176 L470 130 Z" fill="url(#stoneTeal)" />
-            <path d="M462 132 L434 138 L426 176 L460 174 Z" fill="url(#stoneTeal)" />
-            <MosaicPillLabel
-              x={448}
-              y={110}
-              width={94}
-              label="Programs"
+            <path d="M404 42 C424 36, 444 40, 460 50 L444 86 L398 76 Z" fill="url(#stonePrograms)" {...getTileStrokeProps('programs')} />
+            <path d="M396 44 L362 68 L378 98 L392 78 Z" fill="url(#stonePrograms)" {...getTileStrokeProps('programs')} />
+            <path d="M468 56 C488 70, 502 90, 508 112 L468 122 L452 92 Z" fill="url(#stonePrograms)" {...getTileStrokeProps('programs')} />
+            <path d="M444 94 L402 84 L394 116 L434 130 Z" fill="url(#stonePrograms)" {...getTileStrokeProps('programs')} />
+            <path d="M388 86 L354 110 L368 142 L388 120 Z" fill="url(#stonePrograms)" {...getTileStrokeProps('programs')} />
+            <path d="M510 120 C514 142, 512 164, 506 184 L466 176 L470 130 Z" fill="url(#stonePrograms)" {...getTileStrokeProps('programs')} />
+            <path d="M462 132 L434 138 L426 176 L460 174 Z" fill="url(#stonePrograms)" {...getTileStrokeProps('programs')} />
+            <IntegratedMosaicLabel
+              x={444}
+              y={112}
+              lines={['Programs']}
               isHighlighted={isSectionHighlighted('programs')}
             />
           </g>
 
-          {/* REGION 3: LEARNING MAPS */}
+          {/* REGION 3: LEARNING MAPS (Center Inner Core — Sage Jade) */}
           <g {...getRegionProps('learning-maps')}>
             <title>Learning Maps — Learning isn't linear. It's a mosaic</title>
-            <path d="M254 140 L288 126 L306 156 L266 176 Z" fill="url(#stoneSage)" />
-            <path d="M426 140 L392 126 L374 156 L414 176 Z" fill="url(#stoneSage)" />
-            <path d="M258 184 L294 182 L286 218 L256 214 Z" fill="url(#stoneTeal)" />
-            <path d="M422 184 L386 182 L394 218 L424 214 Z" fill="url(#stoneSage)" />
-            <path d="M294 226 L326 222 L318 262 L288 254 Z" fill="url(#stoneSage)" />
-            <path d="M386 226 L354 222 L362 262 L392 254 Z" fill="url(#stoneTeal)" />
-            <path d="M326 268 L354 268 L340 298 Z" fill="url(#stoneSage)" />
-            <MosaicPillLabel
+            <path d="M254 140 L288 126 L306 156 L266 176 Z" fill="url(#stoneLearningMaps)" {...getTileStrokeProps('learning-maps')} />
+            <path d="M426 140 L392 126 L374 156 L414 176 Z" fill="url(#stoneLearningMaps)" {...getTileStrokeProps('learning-maps')} />
+            <path d="M258 184 L294 182 L286 218 L256 214 Z" fill="url(#stoneLearningMaps)" {...getTileStrokeProps('learning-maps')} />
+            <path d="M422 184 L386 182 L394 218 L424 214 Z" fill="url(#stoneLearningMaps)" {...getTileStrokeProps('learning-maps')} />
+            <path d="M294 226 L326 222 L318 262 L288 254 Z" fill="url(#stoneLearningMaps)" {...getTileStrokeProps('learning-maps')} />
+            <path d="M386 226 L354 222 L362 262 L392 254 Z" fill="url(#stoneLearningMaps)" {...getTileStrokeProps('learning-maps')} />
+            <path d="M326 268 L354 268 L340 298 Z" fill="url(#stoneLearningMaps)" {...getTileStrokeProps('learning-maps')} />
+            <IntegratedMosaicLabel
               x={340}
-              y={246}
-              width={118}
-              label="Learning Maps"
+              y={248}
+              lines={['Learning', 'Maps']}
               isHighlighted={isSectionHighlighted('learning-maps')}
             />
           </g>
 
-          {/* REGION 4: STUDENT LIFE */}
+          {/* REGION 4: STUDENT LIFE (Mid-Left Wing — Vibrant Turquoise) */}
           <g {...getRegionProps('student-life')}>
             <title>Student Life — Life beyond the classroom</title>
-            <path d="M176 192 C182 214, 192 236, 204 256 L236 238 L216 184 Z" fill="url(#stoneOcean)" />
-            <path d="M222 184 L250 184 L250 222 L238 232 Z" fill="url(#stoneSage)" />
-            <path d="M208 264 C222 284, 238 304, 256 322 L282 296 L242 246 Z" fill="url(#stoneTeal)" />
-            <path d="M250 242 L282 256 L278 288 L248 250 Z" fill="url(#stoneSage)" />
-            <MosaicPillLabel
+            <path d="M176 192 C182 214, 192 236, 204 256 L236 238 L216 184 Z" fill="url(#stoneStudentLife)" {...getTileStrokeProps('student-life')} />
+            <path d="M222 184 L250 184 L250 222 L238 232 Z" fill="url(#stoneStudentLife)" {...getTileStrokeProps('student-life')} />
+            <path d="M208 264 C222 284, 238 304, 256 322 L282 296 L242 246 Z" fill="url(#stoneStudentLife)" {...getTileStrokeProps('student-life')} />
+            <path d="M250 242 L282 256 L278 288 L248 250 Z" fill="url(#stoneStudentLife)" {...getTileStrokeProps('student-life')} />
+            <IntegratedMosaicLabel
               x={222}
               y={248}
-              width={106}
-              label="Student Life"
+              lines={['Student', 'Life']}
               isHighlighted={isSectionHighlighted('student-life')}
             />
           </g>
 
-          {/* REGION 5: RESOURCES */}
+          {/* REGION 5: RESOURCES (Mid-Right Wing — Coastal Cerulean) */}
           <g {...getRegionProps('resources')}>
             <title>Resources — Everything families need, all in one place</title>
-            <path d="M504 192 C498 214, 488 236, 476 256 L444 238 L464 184 Z" fill="url(#stoneTeal)" />
-            <path d="M458 184 L430 184 L430 222 L442 232 Z" fill="url(#stoneTeal)" />
-            <path d="M472 264 C458 284, 442 304, 424 322 L398 296 L438 246 Z" fill="url(#stoneOcean)" />
-            <path d="M430 242 L398 256 L402 288 L432 250 Z" fill="url(#stoneSage)" />
-            <MosaicPillLabel
+            <path d="M504 192 C498 214, 488 236, 476 256 L444 238 L464 184 Z" fill="url(#stoneResources)" {...getTileStrokeProps('resources')} />
+            <path d="M458 184 L430 184 L430 222 L442 232 Z" fill="url(#stoneResources)" {...getTileStrokeProps('resources')} />
+            <path d="M472 264 C458 284, 442 304, 424 322 L398 296 L438 246 Z" fill="url(#stoneResources)" {...getTileStrokeProps('resources')} />
+            <path d="M430 242 L398 256 L402 288 L432 250 Z" fill="url(#stoneResources)" {...getTileStrokeProps('resources')} />
+            <IntegratedMosaicLabel
               x={458}
               y={248}
-              width={98}
-              label="Resources"
+              lines={['Resources']}
               isHighlighted={isSectionHighlighted('resources')}
             />
           </g>
 
-          {/* REGION 6: ADMISSIONS */}
+          {/* REGION 6: ADMISSIONS (Lower Heart Point — Midnight Sapphire) */}
           <g {...getRegionProps('admissions')}>
             <title>Admissions — Choosing a school should feel welcoming</title>
-            <path d="M288 264 L318 270 L306 312 L286 298 Z" fill="url(#stoneTeal)" />
-            <path d="M392 264 L362 270 L374 312 L394 298 Z" fill="url(#stoneOceanDeep)" />
-            <path d="M324 274 L340 306 L356 274 L346 326 L334 326 Z" fill="url(#stoneTeal)" />
-            <path d="M262 328 C278 344, 294 358, 310 372 L328 344 L288 306 Z" fill="url(#stoneOcean)" />
-            <path d="M418 328 C402 344, 386 358, 370 372 L352 344 L392 306 Z" fill="url(#stoneOceanDeep)" />
-            <path d="M334 334 L346 334 L364 378 L340 404 L316 378 Z" fill="url(#stoneOcean)" />
-            <MosaicPillLabel
+            <path d="M288 264 L318 270 L306 312 L286 298 Z" fill="url(#stoneAdmissions)" {...getTileStrokeProps('admissions')} />
+            <path d="M392 264 L362 270 L374 312 L394 298 Z" fill="url(#stoneAdmissions)" {...getTileStrokeProps('admissions')} />
+            <path d="M324 274 L340 306 L356 274 L346 326 L334 326 Z" fill="url(#stoneAdmissions)" {...getTileStrokeProps('admissions')} />
+            <path d="M262 328 C278 344, 294 358, 310 372 L328 344 L288 306 Z" fill="url(#stoneAdmissions)" {...getTileStrokeProps('admissions')} />
+            <path d="M418 328 C402 344, 386 358, 370 372 L352 344 L392 306 Z" fill="url(#stoneAdmissions)" {...getTileStrokeProps('admissions')} />
+            <path d="M334 334 L346 334 L364 378 L340 404 L316 378 Z" fill="url(#stoneAdmissions)" {...getTileStrokeProps('admissions')} />
+            <IntegratedMosaicLabel
               x={340}
-              y={344}
-              width={104}
-              label="Admissions"
+              y={346}
+              lines={['Admissions']}
               isHighlighted={isSectionHighlighted('admissions')}
             />
           </g>
