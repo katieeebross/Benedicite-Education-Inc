@@ -563,7 +563,7 @@ export default function App() {
       )}
 
       <main className="flex-1">
-        {/* HOME VIEW: Compact vertical padding so the entire 1/3 + 2/3 Hero fits above the fold without scrolling */}
+        {/* HOME VIEW */}
         {activeSection === 'home' && (
           <>
             <section className="relative overflow-hidden py-5 lg:py-7">
@@ -579,16 +579,30 @@ export default function App() {
               <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                   {/* LEFT COLUMN: 1/3 Width (4 of 12 columns) */}
-                  <div className="lg:col-span-4 space-y-4">
+                  <div className="lg:col-span-4 space-y-5">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-be-sage text-be-teal text-xs font-bold uppercase tracking-widest">
                       <Sparkles className="w-3.5 h-3.5 text-be-gold" />
                       Connect · Trust · Evolve
                     </div>
 
-                    <h1 className="font-editorial text-3xl sm:text-4xl xl:text-[3.1rem] font-bold text-be-oceanDark leading-[1.08] tracking-tight">
+                    <h1 className="font-editorial text-3xl sm:text-4xl xl:text-[2.95rem] font-bold text-be-oceanDark leading-[1.24] tracking-tight">
                       A school experience that grows{' '}
-                      <span className="italic text-be-teal underline decoration-be-gold decoration-wavy underline-offset-8">
+                      <span className="relative inline-block italic text-be-teal pb-2">
                         like our learners.
+                        <svg
+                          viewBox="0 0 260 14"
+                          fill="none"
+                          preserveAspectRatio="none"
+                          className="absolute left-0 -bottom-0.5 w-full h-3 pointer-events-none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M3 10.5C68 3.5 182 3.5 257 9.5"
+                            stroke="#D99B26"
+                            strokeWidth="4.5"
+                            strokeLinecap="round"
+                          />
+                        </svg>
                       </span>
                     </h1>
 
