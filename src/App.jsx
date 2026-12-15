@@ -46,8 +46,7 @@ const JOURNEY_PATHS = [
     summary:
       'Joyful sensory exploration, practical life independence, foundational literacy & numeracy, and outdoor discovery.',
     targetSection: 'programs',
-    cta: 'Explore Primary (PK1)',
-    accent: 'border-be-teal/40 bg-be-sage/35'
+    cta: 'Explore Primary (PK1)'
   },
   {
     id: 'elementary',
@@ -56,8 +55,7 @@ const JOURNEY_PATHS = [
     summary:
       'Multi-age project inquiry, Individualized Learning Plans, Geometry City, ASL, and mastery-based growth.',
     targetSection: 'programs',
-    cta: 'Explore Elementary',
-    accent: 'border-be-ocean/35 bg-be-mist/50'
+    cta: 'Explore Elementary'
   },
   {
     id: 'adolescent',
@@ -66,8 +64,7 @@ const JOURNEY_PATHS = [
     summary:
       'Real-world leadership, Socratic seminars, internships, personalized high school pathways, and college/career readiness.',
     targetSection: 'programs',
-    cta: 'Explore Adolescent & HS',
-    accent: 'border-be-gold/45 bg-be-goldLight/20'
+    cta: 'Explore Adolescent & HS'
   },
   {
     id: 'visit',
@@ -76,8 +73,7 @@ const JOURNEY_PATHS = [
     summary:
       'Walk our Wentzville studios at 725 Wall Street, observe learners in action, and explore tuition options.',
     targetSection: 'admissions',
-    cta: 'Book a Personal Tour',
-    accent: 'border-be-sand bg-white'
+    cta: 'Book a Personal Tour'
   }
 ];
 
@@ -267,7 +263,7 @@ function BuiltInJourneyFinder({ onSelectSection }) {
   return (
     <section
       id="journey-finder"
-      className="py-16 lg:py-20 bg-be-parchment/70 border-y border-be-sand"
+      className="py-16 lg:py-20 border-y border-white/60 bg-white/30 backdrop-blur-md"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12">
@@ -286,7 +282,7 @@ function BuiltInJourneyFinder({ onSelectSection }) {
           {JOURNEY_PATHS.map((path) => (
             <div
               key={path.id}
-              className={`rounded-3xl border-2 p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition ${path.accent}`}
+              className="glossy-panel rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-0.5 transition duration-300"
             >
               <div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-be-ocean">
@@ -308,7 +304,7 @@ function BuiltInJourneyFinder({ onSelectSection }) {
               <button
                 type="button"
                 onClick={() => onSelectSection(path.targetSection)}
-                className="mt-6 inline-flex items-center justify-between w-full px-4 py-3 rounded-2xl bg-be-ocean text-be-cream text-xs font-bold uppercase tracking-wider hover:bg-be-oceanDark transition"
+                className="mt-6 inline-flex items-center justify-between w-full px-4 py-3 rounded-2xl bg-gradient-to-b from-be-ocean to-be-oceanDark text-be-cream text-xs font-bold uppercase tracking-wider shadow-sm hover:brightness-110 transition border border-white/25"
               >
                 <span>{path.cta}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -354,10 +350,10 @@ function BuiltInLearningMapsView({ onSelectSection }) {
                 key={pillar.id}
                 type="button"
                 onClick={() => setSelectedPillarId(pillar.id)}
-                className={`text-left p-5 rounded-3xl border-2 transition ${
+                className={`text-left p-5 rounded-3xl transition ${
                   isSelected
-                    ? 'bg-be-ocean text-be-cream border-be-gold shadow-md'
-                    : 'bg-white text-be-oceanDark border-be-sand hover:border-be-ocean'
+                    ? 'glossy-panel-dark text-be-cream border-be-gold'
+                    : 'glossy-panel text-be-oceanDark hover:brightness-105'
                 }`}
               >
                 <span
@@ -373,8 +369,8 @@ function BuiltInLearningMapsView({ onSelectSection }) {
           })}
         </div>
 
-        <div className="bg-white border-2 border-be-sand rounded-3xl p-8 sm:p-10 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-be-sand">
+        <div className="glossy-panel rounded-3xl p-8 sm:p-10">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/70">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-be-teal">
                 {activePillar.tag}
@@ -386,7 +382,7 @@ function BuiltInLearningMapsView({ onSelectSection }) {
             <button
               type="button"
               onClick={() => onSelectSection('programs')}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-be-sage text-be-teal font-bold text-xs uppercase tracking-wider hover:bg-be-teal hover:text-white transition"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-b from-be-teal to-be-ocean text-white font-bold text-xs uppercase tracking-wider shadow-sm hover:brightness-110 transition border border-white/30"
             >
               See Age Studios
               <ArrowRight className="w-3.5 h-3.5" />
@@ -401,7 +397,7 @@ function BuiltInLearningMapsView({ onSelectSection }) {
             {activePillar.highlights.map((item, idx) => (
               <li
                 key={idx}
-                className="flex items-start gap-2.5 p-4 rounded-2xl bg-be-parchment/70 border border-be-sand text-sm text-be-ink"
+                className="flex items-start gap-2.5 p-4 rounded-2xl glossy-pill text-sm text-be-ink"
               >
                 <CheckCircle2 className="w-4 h-4 text-be-teal shrink-0 mt-0.5" />
                 <span>{item}</span>
@@ -438,7 +434,7 @@ function BuiltInAdmissionsView() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-6 space-y-5">
-            <div className="bg-white border-2 border-be-sand rounded-3xl p-6 shadow-sm">
+            <div className="glossy-panel rounded-3xl p-6">
               <span className="text-xs font-bold uppercase tracking-widest text-be-teal">
                 Step 1 · Experience BE
               </span>
@@ -450,7 +446,7 @@ function BuiltInAdmissionsView() {
               </p>
             </div>
 
-            <div className="bg-white border-2 border-be-sand rounded-3xl p-6 shadow-sm">
+            <div className="glossy-panel rounded-3xl p-6">
               <span className="text-xs font-bold uppercase tracking-widest text-be-ocean">
                 Step 2 · Student Visit Day
               </span>
@@ -462,7 +458,7 @@ function BuiltInAdmissionsView() {
               </p>
             </div>
 
-            <div className="bg-white border-2 border-be-sand rounded-3xl p-6 shadow-sm">
+            <div className="glossy-panel rounded-3xl p-6">
               <span className="text-xs font-bold uppercase tracking-widest text-be-gold">
                 Step 3 · Family Partnership
               </span>
@@ -475,7 +471,7 @@ function BuiltInAdmissionsView() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 bg-white border-2 border-be-sand rounded-3xl p-8 shadow-md">
+          <div className="lg:col-span-6 glossy-panel rounded-3xl p-8">
             <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-be-oceanDark">
               Request a Tour or Info Packet
             </h2>
@@ -484,7 +480,7 @@ function BuiltInAdmissionsView() {
             </p>
 
             {submitted ? (
-              <div className="mt-6 p-6 rounded-2xl bg-be-sage/50 border border-be-teal text-be-oceanDark space-y-2">
+              <div className="mt-6 p-6 rounded-2xl glossy-pill border border-be-teal text-be-oceanDark space-y-2">
                 <p className="font-editorial text-xl font-bold">
                   Thank you for reaching out to Benedicite Education!
                 </p>
@@ -512,7 +508,7 @@ function BuiltInAdmissionsView() {
                     type="text"
                     required
                     placeholder="Your full name"
-                    className="w-full px-4 py-3 rounded-2xl border border-be-sand bg-be-cream/50 text-sm focus:outline-none focus:border-be-ocean"
+                    className="w-full px-4 py-3 rounded-2xl border border-white/80 bg-white/65 backdrop-blur-sm text-sm focus:outline-none focus:border-be-ocean"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -524,14 +520,14 @@ function BuiltInAdmissionsView() {
                       type="email"
                       required
                       placeholder="you@example.com"
-                      className="w-full px-4 py-3 rounded-2xl border border-be-sand bg-be-cream/50 text-sm focus:outline-none focus:border-be-ocean"
+                      className="w-full px-4 py-3 rounded-2xl border border-white/80 bg-white/65 backdrop-blur-sm text-sm focus:outline-none focus:border-be-ocean"
                     />
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-be-oceanDark mb-1">
                       Learner Age / Program
                     </label>
-                    <select className="w-full px-4 py-3 rounded-2xl border border-be-sand bg-be-cream/50 text-sm focus:outline-none focus:border-be-ocean">
+                    <select className="w-full px-4 py-3 rounded-2xl border border-white/80 bg-white/65 backdrop-blur-sm text-sm focus:outline-none focus:border-be-ocean">
                       <option>Primary PK1 (Ages 2½–6)</option>
                       <option>Elementary (Ages 6–12)</option>
                       <option>Middle & High School (Ages 12–18)</option>
@@ -546,12 +542,12 @@ function BuiltInAdmissionsView() {
                   <textarea
                     rows="3"
                     placeholder="Tell us a little about your learner..."
-                    className="w-full px-4 py-3 rounded-2xl border border-be-sand bg-be-cream/50 text-sm focus:outline-none focus:border-be-ocean"
+                    className="w-full px-4 py-3 rounded-2xl border border-white/80 bg-white/65 backdrop-blur-sm text-sm focus:outline-none focus:border-be-ocean"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-full bg-be-gold text-be-ink font-bold text-sm shadow-sm hover:brightness-105 transition"
+                  className="w-full py-3.5 rounded-full bg-gradient-to-b from-be-goldLight to-be-gold text-be-ink font-bold text-sm shadow-md hover:brightness-105 transition border border-white/50"
                 >
                   Schedule My Personal Tour
                 </button>
@@ -569,7 +565,7 @@ function BuiltInResourcesView({ onSelectSection }) {
   const [parentEmail, setParentEmail] = useState('');
   const [parentMessage, setParentMessage] = useState('');
   const [sentNotice, setSentNotice] = useState(false);
-  const [activeDocModal, setActiveDocModal] = useState(null); // 'calendar' | 'handbook' | null
+  const [activeDocModal, setActiveDocModal] = useState(null);
 
   const handleParentRequestSubmit = (e) => {
     e.preventDefault();
@@ -606,7 +602,7 @@ function BuiltInResourcesView({ onSelectSection }) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           {/* Card 1: 2026-2027 School Calendar and Happenings */}
-          <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm flex flex-col justify-between space-y-4">
+          <div className="glossy-panel rounded-3xl p-7 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <Calendar className="w-8 h-8 text-be-ocean" />
               <h2 className="font-editorial text-2xl font-bold text-be-oceanDark">
@@ -620,7 +616,7 @@ function BuiltInResourcesView({ onSelectSection }) {
               <button
                 type="button"
                 onClick={() => setActiveDocModal('calendar')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-be-ocean text-be-cream text-xs font-bold uppercase tracking-wider hover:bg-be-oceanDark transition"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-b from-be-ocean to-be-oceanDark text-be-cream text-xs font-bold uppercase tracking-wider shadow-sm hover:brightness-110 transition border border-white/25"
               >
                 Open 2026–2027 Calendar & Happenings
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -629,7 +625,7 @@ function BuiltInResourcesView({ onSelectSection }) {
           </div>
 
           {/* Card 2: Family Handbook and Mosaic Guide */}
-          <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm flex flex-col justify-between space-y-4">
+          <div className="glossy-panel rounded-3xl p-7 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <FileText className="w-8 h-8 text-be-teal" />
               <h2 className="font-editorial text-2xl font-bold text-be-oceanDark">
@@ -643,7 +639,7 @@ function BuiltInResourcesView({ onSelectSection }) {
               <button
                 type="button"
                 onClick={() => setActiveDocModal('handbook')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-be-teal text-white text-xs font-bold uppercase tracking-wider hover:brightness-95 transition"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-b from-be-teal to-be-ocean text-white text-xs font-bold uppercase tracking-wider shadow-sm hover:brightness-110 transition border border-white/25"
               >
                 Open 2026–2027 Family Handbook
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -652,7 +648,7 @@ function BuiltInResourcesView({ onSelectSection }) {
           </div>
 
           {/* Card 3: Parent Information request and Resources */}
-          <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm flex flex-col justify-between space-y-4">
+          <div className="glossy-panel rounded-3xl p-7 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <Users className="w-8 h-8 text-be-gold" />
               <h2 className="font-editorial text-2xl font-bold text-be-oceanDark">
@@ -674,7 +670,7 @@ function BuiltInResourcesView({ onSelectSection }) {
                     value={parentName}
                     onChange={(e) => setParentName(e.target.value)}
                     placeholder="Your Name"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-be-sand bg-be-cream/50 text-sm focus:outline-none focus:border-be-ocean"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-white/80 bg-white/65 text-sm focus:outline-none focus:border-be-ocean"
                   />
                   <input
                     type="email"
@@ -682,7 +678,7 @@ function BuiltInResourcesView({ onSelectSection }) {
                     value={parentEmail}
                     onChange={(e) => setParentEmail(e.target.value)}
                     placeholder="Your Email"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-be-sand bg-be-cream/50 text-sm focus:outline-none focus:border-be-ocean"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-white/80 bg-white/65 text-sm focus:outline-none focus:border-be-ocean"
                   />
                 </div>
                 <textarea
@@ -691,12 +687,12 @@ function BuiltInResourcesView({ onSelectSection }) {
                   value={parentMessage}
                   onChange={(e) => setParentMessage(e.target.value)}
                   placeholder="Write your parent information request, question, or PTO note..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-be-sand bg-be-cream/50 text-sm focus:outline-none focus:border-be-ocean"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-white/80 bg-white/65 text-sm focus:outline-none focus:border-be-ocean"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-be-gold text-be-ink text-xs font-bold uppercase tracking-wider hover:brightness-105 transition"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-b from-be-goldLight to-be-gold text-be-ink text-xs font-bold uppercase tracking-wider shadow-sm hover:brightness-105 transition border border-white/50"
                   >
                     <Send className="w-3.5 h-3.5" />
                     Send to admin@benedicite.net
@@ -712,7 +708,7 @@ function BuiltInResourcesView({ onSelectSection }) {
           </div>
 
           {/* Card 4: Campus Location and Direct Contact */}
-          <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm flex flex-col justify-between space-y-4">
+          <div className="glossy-panel rounded-3xl p-7 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <MapPin className="w-8 h-8 text-be-ocean" />
               <h2 className="font-editorial text-2xl font-bold text-be-oceanDark">
@@ -742,18 +738,17 @@ function BuiltInResourcesView({ onSelectSection }) {
         </div>
       </div>
 
-      {/* FULL ATTACHED DOCUMENT MODAL (CALENDAR OR FAMILY HANDBOOK) */}
+      {/* FULL ATTACHED DOCUMENT MODAL */}
       {activeDocModal && (
         <div
-          className="fixed inset-0 z-50 bg-be-oceanDark/70 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-be-oceanDark/60 backdrop-blur-md flex items-center justify-center p-4"
           onClick={() => setActiveDocModal(null)}
         >
           <div
-            className="bg-be-cream border-2 border-be-sand rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden"
+            className="glossy-panel rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Header */}
-            <div className="flex items-center justify-between gap-4 px-6 py-4 bg-white border-b border-be-sand">
+            <div className="flex items-center justify-between gap-4 px-6 py-4 bg-white/75 border-b border-white/80">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-widest text-be-teal">
                   Benedicite Education · Official 2026–2027 Document
@@ -768,7 +763,7 @@ function BuiltInResourcesView({ onSelectSection }) {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-be-sage text-be-teal text-xs font-bold hover:bg-be-teal hover:text-white transition"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full glossy-pill text-be-teal text-xs font-bold hover:brightness-105 transition"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   Print / Save PDF
@@ -776,7 +771,7 @@ function BuiltInResourcesView({ onSelectSection }) {
                 <button
                   type="button"
                   onClick={() => setActiveDocModal(null)}
-                  className="p-2 rounded-full bg-be-parchment text-be-oceanDark hover:bg-be-sand transition"
+                  className="p-2 rounded-full glossy-pill text-be-oceanDark hover:brightness-105 transition"
                   aria-label="Close document"
                 >
                   <X className="w-5 h-5" />
@@ -784,7 +779,6 @@ function BuiltInResourcesView({ onSelectSection }) {
               </div>
             </div>
 
-            {/* Modal Scrollable Body */}
             <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
               {activeDocModal === 'calendar' ? (
                 <>
@@ -794,12 +788,12 @@ function BuiltInResourcesView({ onSelectSection }) {
                   {CALENDAR_2026_2027.map((group) => (
                     <div
                       key={group.month}
-                      className="bg-white border border-be-sand rounded-2xl overflow-hidden shadow-sm"
+                      className="glossy-panel rounded-2xl overflow-hidden"
                     >
-                      <div className="px-5 py-3 bg-be-ocean text-be-cream font-editorial font-bold text-lg">
+                      <div className="px-5 py-3 bg-gradient-to-r from-be-ocean to-be-oceanDark text-be-cream font-editorial font-bold text-lg">
                         {group.month}
                       </div>
-                      <div className="divide-y divide-be-sand/70">
+                      <div className="divide-y divide-white/60">
                         {group.events.map((ev, i) => (
                           <div
                             key={i}
@@ -816,10 +810,10 @@ function BuiltInResourcesView({ onSelectSection }) {
                               <span
                                 className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                                   ev.category === 'No School'
-                                    ? 'bg-be-goldLight/40 text-be-oceanDark'
+                                    ? 'bg-be-goldLight/60 text-be-oceanDark'
                                     : ev.category === 'Family Event'
-                                    ? 'bg-be-sage text-be-teal'
-                                    : 'bg-be-mist text-be-ocean'
+                                    ? 'bg-be-sage/80 text-be-teal'
+                                    : 'bg-be-mist/80 text-be-ocean'
                                 }`}
                               >
                                 {ev.category}
@@ -836,7 +830,7 @@ function BuiltInResourcesView({ onSelectSection }) {
                   {HANDBOOK_SECTIONS.map((sec, idx) => (
                     <div
                       key={idx}
-                      className="bg-white border border-be-sand rounded-2xl p-6 space-y-2.5 shadow-sm"
+                      className="glossy-panel rounded-2xl p-6 space-y-2.5"
                     >
                       <h4 className="font-editorial text-xl font-bold text-be-oceanDark">
                         {sec.title}
@@ -883,11 +877,38 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-be-cream text-be-ink font-sans selection:bg-be-gold/30">
+    <div className="relative min-h-screen flex flex-col text-be-ink font-sans selection:bg-be-gold/30">
+      {/* FIXED BLURRED TRANSLUCENT AMBIENT BACKGROUND ACROSS ALL PAGES */}
+      <div
+        className="fixed inset-0 -z-10 pointer-events-none overflow-hidden"
+        style={{
+          background:
+            'linear-gradient(135deg, #eae5d9 0%, #f5f2eb 45%, #e3eceb 100%)'
+        }}
+        aria-hidden="true"
+      >
+        <div
+          className="absolute -top-24 -left-24 w-[34rem] h-[34rem] rounded-full opacity-45 blur-[95px]"
+          style={{ background: 'radial-gradient(circle, #187795, transparent 70%)' }}
+        />
+        <div
+          className="absolute top-1/4 -right-28 w-[36rem] h-[36rem] rounded-full opacity-40 blur-[100px]"
+          style={{ background: 'radial-gradient(circle, #2E7D6B, transparent 70%)' }}
+        />
+        <div
+          className="absolute bottom-[-8rem] left-1/4 w-[32rem] h-[32rem] rounded-full opacity-35 blur-[95px]"
+          style={{ background: 'radial-gradient(circle, #D99B26, transparent 72%)' }}
+        />
+        <div
+          className="absolute top-2/3 right-1/4 w-[28rem] h-[28rem] rounded-full opacity-35 blur-[90px]"
+          style={{ background: 'radial-gradient(circle, #0F5C99, transparent 72%)' }}
+        />
+      </div>
+
       <Navbar activeSection={activeSection} onSelectSection={handleSelectSection} />
 
       {activeSection !== 'home' && (
-        <div className="bg-be-parchment border-b border-be-sand py-3 px-4 sm:px-6 lg:px-8">
+        <div className="bg-white/55 backdrop-blur-md border-b border-white/70 py-3 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-1.5 text-be-muted">
               <button
@@ -931,7 +952,7 @@ export default function App() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                   {/* LEFT COLUMN: 1/3 Width (4 of 12 columns) */}
                   <div className="lg:col-span-4 space-y-5">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-be-sage text-be-teal text-xs font-bold uppercase tracking-widest">
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glossy-pill text-be-teal text-xs font-bold uppercase tracking-widest">
                       <Sparkles className="w-3.5 h-3.5 text-be-gold" />
                       Connect · Trust · Evolve
                     </div>
@@ -969,20 +990,20 @@ export default function App() {
                             .getElementById('journey-finder')
                             ?.scrollIntoView({ behavior: 'smooth' });
                         }}
-                        className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-be-ocean text-be-cream font-bold text-sm shadow-md hover:bg-be-oceanDark transition"
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-b from-be-ocean to-be-oceanDark text-be-cream font-bold text-sm shadow-md hover:brightness-110 transition border border-white/25"
                       >
                         Begin Your Journey
                       </button>
                       <button
                         type="button"
                         onClick={() => handleSelectSection('learning-maps')}
-                        className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-be-cream border-2 border-be-sand text-be-oceanDark font-bold text-sm hover:border-be-ocean transition"
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-full glossy-pill text-be-oceanDark font-bold text-sm hover:brightness-105 transition"
                       >
                         Explore Learning Maps
                       </button>
                     </div>
 
-                    <div className="pt-3 border-t border-be-sand grid grid-cols-3 gap-3 text-left">
+                    <div className="pt-3 border-t border-white/70 grid grid-cols-3 gap-3 text-left">
                       <div>
                         <p className="font-editorial font-bold text-base sm:text-lg text-be-oceanDark">
                           PK1–12
@@ -1041,8 +1062,8 @@ export default function App() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm">
-                  <div className="w-12 h-12 rounded-2xl bg-be-mist text-be-ocean flex items-center justify-center mb-4">
+                <div className="glossy-panel rounded-3xl p-7">
+                  <div className="w-12 h-12 rounded-2xl glossy-pill text-be-ocean flex items-center justify-center mb-4">
                     <HeartHandshake className="w-6 h-6" />
                   </div>
                   <h2 className="font-editorial text-2xl font-bold text-be-oceanDark">
@@ -1053,8 +1074,8 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm">
-                  <div className="w-12 h-12 rounded-2xl bg-be-sage text-be-teal flex items-center justify-center mb-4">
+                <div className="glossy-panel rounded-3xl p-7">
+                  <div className="w-12 h-12 rounded-2xl glossy-pill text-be-teal flex items-center justify-center mb-4">
                     <ShieldCheck className="w-6 h-6" />
                   </div>
                   <h2 className="font-editorial text-2xl font-bold text-be-oceanDark">
@@ -1065,8 +1086,8 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm">
-                  <div className="w-12 h-12 rounded-2xl bg-be-goldLight/30 text-be-oceanDark flex items-center justify-center mb-4">
+                <div className="glossy-panel rounded-3xl p-7">
+                  <div className="w-12 h-12 rounded-2xl glossy-pill text-be-oceanDark flex items-center justify-center mb-4">
                     <Compass className="w-6 h-6 text-be-gold" />
                   </div>
                   <h2 className="font-editorial text-2xl font-bold text-be-oceanDark">
@@ -1078,7 +1099,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="bg-be-oceanDark text-be-cream rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="glossy-panel-dark text-be-cream rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
                 <div>
                   <h3 className="font-editorial text-2xl sm:text-3xl font-bold">
                     Ready to see how our learning environments come alive?
@@ -1090,7 +1111,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleSelectSection('programs')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-be-gold text-be-ink font-bold text-sm shrink-0 hover:brightness-105 transition"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-b from-be-goldLight to-be-gold text-be-ink font-bold text-sm shrink-0 hover:brightness-105 transition border border-white/40"
                 >
                   Explore Programs
                   <ArrowRight className="w-4 h-4" />
@@ -1134,7 +1155,7 @@ export default function App() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm">
+                <div className="glossy-panel rounded-3xl p-7">
                   <Trees className="w-8 h-8 text-be-teal mb-3" />
                   <h3 className="font-editorial text-xl font-bold text-be-oceanDark">
                     Environmental Learning
@@ -1144,7 +1165,7 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm">
+                <div className="glossy-panel rounded-3xl p-7">
                   <Palette className="w-8 h-8 text-be-ocean mb-3" />
                   <h3 className="font-editorial text-xl font-bold text-be-oceanDark">
                     STL Public Art & Geometry City
@@ -1154,7 +1175,7 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm">
+                <div className="glossy-panel rounded-3xl p-7">
                   <Activity className="w-8 h-8 text-be-gold mb-3" />
                   <h3 className="font-editorial text-xl font-bold text-be-oceanDark">
                     Running Club & Movement
@@ -1164,7 +1185,7 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm">
+                <div className="glossy-panel rounded-3xl p-7">
                   <BookOpen className="w-8 h-8 text-be-teal mb-3" />
                   <h3 className="font-editorial text-xl font-bold text-be-oceanDark">
                     American Sign Language (ASL)
@@ -1174,7 +1195,7 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm">
+                <div className="glossy-panel rounded-3xl p-7">
                   <HandHeart className="w-8 h-8 text-be-ocean mb-3" />
                   <h3 className="font-editorial text-xl font-bold text-be-oceanDark">
                     Service & Community Stewardship
@@ -1184,7 +1205,7 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm">
+                <div className="glossy-panel rounded-3xl p-7">
                   <Users className="w-8 h-8 text-be-gold mb-3" />
                   <h3 className="font-editorial text-xl font-bold text-be-oceanDark">
                     Student Leadership & Governance
