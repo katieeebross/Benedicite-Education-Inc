@@ -53,6 +53,16 @@ const FALLBACK_SECTIONS = [
   }
 ];
 
+/* Coordinates for floating hover tooltip over each region */
+const HOVER_CALLOUT_POSITIONS = {
+  'our-story': { top: '14%', left: '28%' },
+  programs: { top: '14%', left: '72%' },
+  'learning-maps': { top: '44%', left: '50%' },
+  'student-life': { top: '56%', left: '26%' },
+  resources: { top: '56%', left: '74%' },
+  admissions: { top: '79%', left: '50%' }
+};
+
 function BotanicalMosaicBranch({ mirror = false }) {
   return (
     <g transform={mirror ? 'translate(680, 0) scale(-1, 1)' : undefined}>
@@ -107,9 +117,13 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
 
   const [hoveredId, setHoveredId] = useState(null);
 
-  const currentSectionId = hoveredId || (activeSection !== 'home' ? activeSection : 'our-story');
+  const currentSectionId =
+    hoveredId || (activeSection && activeSection !== 'home' ? activeSection : 'our-story');
   const activeDetails =
     sections.find((s) => s.id === currentSectionId) || sections[0];
+  const hoveredDetails = hoveredId
+    ? sections.find((s) => s.id === hoveredId)
+    : null;
 
   const getRegionProps = (sectionId) => {
     const isHighlighted = hoveredId === sectionId || activeSection === sectionId;
@@ -120,13 +134,17 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
       onClick: () => onSelectSection(sectionId),
       className: 'cursor-pointer transition-all duration-300',
       style: {
-        opacity: isDimmed ? 0.52 : 1,
-        filter: isHighlighted ? 'brightness(1.12) drop-shadow(0px 4px 10px rgba(20,83,116,0.28))' : 'none',
+        opacity: isDimmed ? 0.5 : 1,
+        filter: isHighlighted
+          ? 'brightness(1.12) drop-shadow(0px 4px 10px rgba(20,83,116,0.28))'
+          : 'none',
         transform: isHighlighted ? 'scale(1.015)' : 'scale(1)',
         transformOrigin: '340px 210px'
       }
     };
   };
+
+  const calloutPos = hoveredId ? HOVER_CALLOUT_POSITIONS[hoveredId] : null;
 
   return (
     <div className="relative bg-be-cream/90 backdrop-blur-sm border-2 border-be-sand rounded-[2.25rem] p-5 sm:p-7 shadow-md overflow-hidden">
@@ -150,6 +168,26 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
       </div>
 
       <div className="relative w-full max-w-[540px] mx-auto">
+        {/* Floating On-Heart Hover Callout Badge */}
+        {hoveredDetails && calloutPos && (
+          <div
+            className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-1/2 transition-all duration-200"
+            style={{ top: calloutPos.top, left: calloutPos.left }}
+          >
+            <div className="bg-be-cream/95 backdrop-blur-md border-2 border-be-gold shadow-lg rounded-2xl px-3.5 py-2 text-center min-w-[165px] max-w-[215px]">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-be-teal">
+                Go to Page
+              </p>
+              <p className="font-editorial font-bold text-sm sm:text-base text-be-oceanDark leading-tight mt-0.5">
+                {hoveredDetails.title}
+              </p>
+              <p className="text-[11px] text-be-ink/80 leading-snug mt-0.5">
+                {hoveredDetails.subtitle}
+              </p>
+            </div>
+          </div>
+        )}
+
         <svg
           viewBox="0 0 680 430"
           className="w-full h-auto select-none"
@@ -213,6 +251,18 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
             <path d="M292 86 L326 110 L312 142 L292 120 Z" fill="url(#stoneTeal)" />
             <path d="M170 120 C166 142, 168 164, 174 184 L214 176 L210 130 Z" fill="url(#stoneTeal)" />
             <path d="M218 132 L246 138 L254 176 L220 174 Z" fill="url(#stoneOcean)" />
+            <text
+              x="232"
+              y="113"
+              textAnchor="middle"
+              fill="#FAF7F0"
+              fontSize="12"
+              fontWeight="700"
+              letterSpacing="0.04em"
+              style={{ textShadow: '0 1px 3px rgba(0,0,0,0.45)', pointerEvents: 'none' }}
+            >
+              Our Story
+            </text>
           </g>
 
           {/* REGION 2: PROGRAMS */}
@@ -225,6 +275,18 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
             <path d="M388 86 L354 110 L368 142 L388 120 Z" fill="url(#stoneOcean)" />
             <path d="M510 120 C514 142, 512 164, 506 184 L466 176 L470 130 Z" fill="url(#stoneTeal)" />
             <path d="M462 132 L434 138 L426 176 L460 174 Z" fill="url(#stoneTeal)" />
+            <text
+              x="448"
+              y="113"
+              textAnchor="middle"
+              fill="#FAF7F0"
+              fontSize="12"
+              fontWeight="700"
+              letterSpacing="0.04em"
+              style={{ textShadow: '0 1px 3px rgba(0,0,0,0.45)', pointerEvents: 'none' }}
+            >
+              Programs
+            </text>
           </g>
 
           {/* REGION 3: LEARNING MAPS */}
@@ -237,6 +299,18 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
             <path d="M294 226 L326 222 L318 262 L288 254 Z" fill="url(#stoneSage)" />
             <path d="M386 226 L354 222 L362 262 L392 254 Z" fill="url(#stoneTeal)" />
             <path d="M326 268 L354 268 L340 298 Z" fill="url(#stoneSage)" />
+            <text
+              x="340"
+              y="246"
+              textAnchor="middle"
+              fill="#FAF7F0"
+              fontSize="11.5"
+              fontWeight="700"
+              letterSpacing="0.03em"
+              style={{ textShadow: '0 1px 3px rgba(0,0,0,0.5)', pointerEvents: 'none' }}
+            >
+              Learning Maps
+            </text>
           </g>
 
           {/* REGION 4: STUDENT LIFE */}
@@ -246,6 +320,18 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
             <path d="M222 184 L250 184 L250 222 L238 232 Z" fill="url(#stoneSage)" />
             <path d="M208 264 C222 284, 238 304, 256 322 L282 296 L242 246 Z" fill="url(#stoneTeal)" />
             <path d="M250 242 L282 256 L278 288 L248 250 Z" fill="url(#stoneSage)" />
+            <text
+              x="225"
+              y="252"
+              textAnchor="middle"
+              fill="#FAF7F0"
+              fontSize="11.5"
+              fontWeight="700"
+              letterSpacing="0.03em"
+              style={{ textShadow: '0 1px 3px rgba(0,0,0,0.45)', pointerEvents: 'none' }}
+            >
+              Student Life
+            </text>
           </g>
 
           {/* REGION 5: RESOURCES */}
@@ -255,6 +341,18 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
             <path d="M458 184 L430 184 L430 222 L442 232 Z" fill="url(#stoneTeal)" />
             <path d="M472 264 C458 284, 442 304, 424 322 L398 296 L438 246 Z" fill="url(#stoneOcean)" />
             <path d="M430 242 L398 256 L402 288 L432 250 Z" fill="url(#stoneSage)" />
+            <text
+              x="455"
+              y="252"
+              textAnchor="middle"
+              fill="#FAF7F0"
+              fontSize="11.5"
+              fontWeight="700"
+              letterSpacing="0.03em"
+              style={{ textShadow: '0 1px 3px rgba(0,0,0,0.45)', pointerEvents: 'none' }}
+            >
+              Resources
+            </text>
           </g>
 
           {/* REGION 6: ADMISSIONS */}
@@ -266,6 +364,18 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
             <path d="M262 328 C278 344, 294 358, 310 372 L328 344 L288 306 Z" fill="url(#stoneOcean)" />
             <path d="M418 328 C402 344, 386 358, 370 372 L352 344 L392 306 Z" fill="url(#stoneOceanDeep)" />
             <path d="M334 334 L346 334 L364 378 L340 404 L316 378 Z" fill="url(#stoneOcean)" />
+            <text
+              x="340"
+              y="346"
+              textAnchor="middle"
+              fill="#FAF7F0"
+              fontSize="12"
+              fontWeight="700"
+              letterSpacing="0.04em"
+              style={{ textShadow: '0 1px 3px rgba(0,0,0,0.5)', pointerEvents: 'none' }}
+            >
+              Admissions
+            </text>
           </g>
 
           {/* CENTER FACETED 3D GOLD STAR */}
@@ -291,6 +401,7 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
         </svg>
       </div>
 
+      {/* Live Hover/Active Section Preview Bar */}
       <div className="mt-3 pt-4 border-t border-be-sand flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
@@ -305,7 +416,7 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
               · {activeDetails.subtitle}
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-be-ink/80 mt-1 line-clamp-2">
+          <p className="text-xs sm:text-sm text-be-ink/80 mt-1">
             {activeDetails.description}
           </p>
         </div>
