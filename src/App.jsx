@@ -2,9 +2,6 @@ import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import MosaicHeartNav from './components/MosaicHeartNav';
 import ProgramsGrid from './components/ProgramsGrid';
-import LearningMapsExplorer from './components/LearningMapsExplorer';
-import AdmissionsSection from './components/AdmissionsSection';
-import ResourcesHub from './components/ResourcesHub';
 import Footer from './components/Footer';
 import { MosaicCornerCluster, MosaicCompassMedallion } from './components/MosaicArt';
 import {
@@ -21,7 +18,16 @@ import {
   Activity,
   HandHeart,
   GraduationCap,
-  Calendar
+  Calendar,
+  Layers,
+  Target,
+  Eye,
+  Globe,
+  CheckCircle2,
+  MapPin,
+  Clock,
+  Mail,
+  FileText
 } from 'lucide-react';
 
 const VALID_SECTIONS = [
@@ -77,6 +83,57 @@ const JOURNEY_PATHS = [
   }
 ];
 
+const LEARNING_MAP_PILLARS = [
+  {
+    id: 'continuum',
+    title: 'The Learning Continuum',
+    tag: 'Mastery Over Age',
+    summary:
+      'Learners progress along a continuous developmental arc from concrete hands-on exploration to abstract synthesis—moving forward as soon as mastery is demonstrated rather than waiting for a calendar year.',
+    highlights: [
+      'Self-paced fluency in literacy, mathematics, and scientific reasoning',
+      'No artificial ceilings or punitive letter-grade labels',
+      'Portfolio milestones celebrated with family and studio guides'
+    ]
+  },
+  {
+    id: 'ilp',
+    title: 'Individualized Learning Plan (ILP)',
+    tag: 'Co-Created Goals',
+    summary:
+      'Every student partners with guides and parents to craft a living Individualized Learning Plan tailored to their strengths, curiosities, and growth edges.',
+    highlights: [
+      'Weekly goal-setting sprints and reflection check-ins',
+      'Balanced focus across core academics, creative arts, and executive function',
+      'Adaptive support for neurodiverse and accelerated learners alike'
+    ]
+  },
+  {
+    id: 'anchors',
+    title: 'Learning Anchors & BE Lenses',
+    tag: 'Interdisciplinary Inquiry',
+    summary:
+      'Big ideas are examined through multiple BE Lenses—historical, scientific, ethical, artistic, and ecological—anchoring knowledge in real-world meaning.',
+    highlights: [
+      'Deep-dive studio quests connecting math, writing, and design',
+      'Field experiences throughout Wentzville and St. Louis',
+      'Public exhibitions of student work each session'
+    ]
+  },
+  {
+    id: 'rings',
+    title: 'Rings of Responsibility',
+    tag: 'Self · Studio · World',
+    summary:
+      'Character and leadership grow outward in concentric rings: caring for oneself, contributing to our studio community, and stewarding the wider world.',
+    highlights: [
+      'Daily peer mentorship across multi-age studios',
+      'Learner-led community agreements and conflict resolution',
+      'Service learning and environmental stewardship projects'
+    ]
+  }
+];
+
 function BuiltInJourneyFinder({ onSelectSection }) {
   return (
     <section
@@ -129,6 +186,331 @@ function BuiltInJourneyFinder({ onSelectSection }) {
               </button>
             </div>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BuiltInLearningMapsView({ onSelectSection }) {
+  const [selectedPillarId, setSelectedPillarId] = useState('continuum');
+  const activePillar =
+    LEARNING_MAP_PILLARS.find((p) => p.id === selectedPillarId) || LEARNING_MAP_PILLARS[0];
+
+  return (
+    <section className="relative py-16 lg:py-24 overflow-hidden">
+      <MosaicCornerCluster
+        position="top-left"
+        className="absolute top-0 left-0 w-44 sm:w-60 opacity-75"
+      />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
+        <div className="text-center max-w-3xl mx-auto">
+          <MosaicCompassMedallion className="w-60 h-32 mx-auto mb-3" />
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-be-teal mb-2">
+            Learning Maps · How We Grow
+          </p>
+          <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-be-oceanDark">
+            Learning Isn’t Linear. It’s a Mosaic.
+          </h1>
+          <p className="mt-4 text-base sm:text-lg text-be-ink/85 leading-relaxed">
+            Explore the four interconnected frameworks that guide every student’s academic mastery, personal ownership, and real-world curiosity at Benedicite Education.
+          </p>
+        </div>
+
+        {/* Interactive Pillar Selector */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {LEARNING_MAP_PILLARS.map((pillar) => {
+            const isSelected = pillar.id === activePillar.id;
+            return (
+              <button
+                key={pillar.id}
+                type="button"
+                onClick={() => setSelectedPillarId(pillar.id)}
+                className={`text-left p-5 rounded-3xl border-2 transition ${
+                  isSelected
+                    ? 'bg-be-ocean text-be-cream border-be-gold shadow-md'
+                    : 'bg-white text-be-oceanDark border-be-sand hover:border-be-ocean'
+                }`}
+              >
+                <span
+                  className={`text-[11px] font-bold uppercase tracking-wider ${
+                    isSelected ? 'text-be-goldLight' : 'text-be-teal'
+                  }`}
+                >
+                  {pillar.tag}
+                </span>
+                <h2 className="font-editorial text-xl font-bold mt-1">{pillar.title}</h2>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Pillar Detail Card */}
+        <div className="bg-white border-2 border-be-sand rounded-3xl p-8 sm:p-10 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-be-sand">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-be-teal">
+                {activePillar.tag}
+              </span>
+              <h3 className="font-editorial text-2xl sm:text-3xl font-bold text-be-oceanDark mt-1">
+                {activePillar.title}
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => onSelectSection('programs')}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-be-sage text-be-teal font-bold text-xs uppercase tracking-wider hover:bg-be-teal hover:text-white transition"
+            >
+              See Age Studios
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <p className="mt-6 text-base sm:text-lg text-be-ink/85 leading-relaxed">
+            {activePillar.summary}
+          </p>
+
+          <ul className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+            {activePillar.highlights.map((item, idx) => (
+              <li
+                key={idx}
+                className="flex items-start gap-2.5 p-4 rounded-2xl bg-be-parchment/70 border border-be-sand text-sm text-be-ink"
+              >
+                <CheckCircle2 className="w-4 h-4 text-be-teal shrink-0 mt-0.5" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BuiltInAdmissionsView() {
+  const [submitted, setSubmitted] = useState(false);
+
+  return (
+    <section className="relative py-16 lg:py-24 overflow-hidden">
+      <MosaicCornerCluster
+        position="top-right"
+        className="absolute top-0 right-0 w-44 sm:w-60 opacity-75"
+      />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
+        <div className="text-center max-w-3xl mx-auto">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-be-teal mb-2">
+            Admissions · Join Our Community
+          </p>
+          <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-be-oceanDark">
+            Choosing a School Should Feel Welcoming
+          </h1>
+          <p className="mt-4 text-base sm:text-lg text-be-ink/85 leading-relaxed">
+            Come walk our studios at 725 Wall Street in Wentzville, meet our guides, and see how learners thrive in a joyful four-day school week.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* 3-Step Admissions Process */}
+          <div className="lg:col-span-6 space-y-5">
+            <div className="bg-white border-2 border-be-sand rounded-3xl p-6 shadow-sm">
+              <span className="text-xs font-bold uppercase tracking-widest text-be-teal">
+                Step 1 · Experience BE
+              </span>
+              <h2 className="font-editorial text-2xl font-bold text-be-oceanDark mt-1">
+                Schedule a Personal Studio Tour
+              </h2>
+              <p className="mt-2 text-sm text-be-ink/85 leading-relaxed">
+                Meet with our leadership team, observe multi-age studios in action, and share your child’s unique strengths and interests.
+              </p>
+            </div>
+
+            <div className="bg-white border-2 border-be-sand rounded-3xl p-6 shadow-sm">
+              <span className="text-xs font-bold uppercase tracking-widest text-be-ocean">
+                Step 2 · Student Visit Day
+              </span>
+              <h2 className="font-editorial text-2xl font-bold text-be-oceanDark mt-1">
+                Shadow & Explore with Peers
+              </h2>
+              <p className="mt-2 text-sm text-be-ink/85 leading-relaxed">
+                Prospective students spend a morning or full day alongside peers to experience hands-on projects, circles, and outdoor play firsthand.
+              </p>
+            </div>
+
+            <div className="bg-white border-2 border-be-sand rounded-3xl p-6 shadow-sm">
+              <span className="text-xs font-bold uppercase tracking-widest text-be-gold">
+                Step 3 · Family Partnership
+              </span>
+              <h2 className="font-editorial text-2xl font-bold text-be-oceanDark mt-1">
+                Flexible Tuition & Multi-Child Discounts
+              </h2>
+              <p className="mt-2 text-sm text-be-ink/85 leading-relaxed">
+                We partner with families through transparent annual tuition, monthly payment plans, and sibling tuition reductions.
+              </p>
+            </div>
+          </div>
+
+          {/* Tour Inquiry Form */}
+          <div className="lg:col-span-6 bg-white border-2 border-be-sand rounded-3xl p-8 shadow-md">
+            <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-be-oceanDark">
+              Request a Tour or Info Packet
+            </h2>
+            <p className="text-sm text-be-muted mt-1">
+              725 Wall Street, Wentzville, MO 63385 · Mon–Thu 8:30 AM – 3:20 PM
+            </p>
+
+            {submitted ? (
+              <div className="mt-6 p-6 rounded-2xl bg-be-sage/50 border border-be-teal text-be-oceanDark space-y-2">
+                <p className="font-editorial text-xl font-bold">
+                  Thank you for reaching out to Benedicite Education!
+                </p>
+                <p className="text-sm text-be-ink/85">
+                  Our admissions team will contact you shortly to confirm your tour date. You can also reach us directly at{' '}
+                  <a href="mailto:admin@benedicite.net" className="font-bold underline text-be-ocean">
+                    admin@benedicite.net
+                  </a>
+                  .
+                </p>
+              </div>
+            ) : (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setSubmitted(true);
+                }}
+                className="mt-6 space-y-4"
+              >
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-be-oceanDark mb-1">
+                    Parent / Guardian Name
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Your full name"
+                    className="w-full px-4 py-3 rounded-2xl border border-be-sand bg-be-cream/50 text-sm focus:outline-none focus:border-be-ocean"
+                  />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-be-oceanDark mb-1">
+                      Email Address
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      placeholder="you@example.com"
+                      className="w-full px-4 py-3 rounded-2xl border border-be-sand bg-be-cream/50 text-sm focus:outline-none focus:border-be-ocean"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-be-oceanDark mb-1">
+                      Learner Age / Program
+                    </label>
+                    <select className="w-full px-4 py-3 rounded-2xl border border-be-sand bg-be-cream/50 text-sm focus:outline-none focus:border-be-ocean">
+                      <option>Primary PK1 (Ages 2½–6)</option>
+                      <option>Elementary (Ages 6–12)</option>
+                      <option>Middle & High School (Ages 12–18)</option>
+                      <option>Multiple Learners</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-be-oceanDark mb-1">
+                    Questions or Preferred Tour Days
+                  </label>
+                  <textarea
+                    rows="3"
+                    placeholder="Tell us a little about your learner..."
+                    className="w-full px-4 py-3 rounded-2xl border border-be-sand bg-be-cream/50 text-sm focus:outline-none focus:border-be-ocean"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="w-full py-3.5 rounded-full bg-be-gold text-be-ink font-bold text-sm shadow-sm hover:brightness-105 transition"
+                >
+                  Schedule My Personal Tour
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BuiltInResourcesView({ onSelectSection }) {
+  return (
+    <section className="relative py-16 lg:py-24 overflow-hidden">
+      <MosaicCornerCluster
+        position="top-left"
+        className="absolute top-0 left-0 w-44 sm:w-60 opacity-75"
+      />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
+        <div className="text-center max-w-3xl mx-auto">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-be-teal mb-2">
+            Family Resources · All in One Place
+          </p>
+          <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-be-oceanDark">
+            Guides, Schedules & Community Life
+          </h1>
+          <p className="mt-4 text-base sm:text-lg text-be-ink/85 leading-relaxed">
+            Everything current and prospective Benedicite Education families need to stay connected throughout the school year.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm space-y-3">
+            <Calendar className="w-8 h-8 text-be-ocean" />
+            <h2 className="font-editorial text-2xl font-bold text-be-oceanDark">
+              2026–2027 School Rhythm & Hours
+            </h2>
+            <p className="text-sm text-be-ink/85 leading-relaxed">
+              Our intentional four-day on-campus schedule (<strong>Monday – Thursday, 8:30 AM – 3:20 PM</strong>) preserves Fridays for family adventures, deep creative projects, and rest.
+            </p>
+          </div>
+
+          <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm space-y-3">
+            <FileText className="w-8 h-8 text-be-teal" />
+            <h2 className="font-editorial text-2xl font-bold text-be-oceanDark">
+              Family Handbook & Mosaic Guide
+            </h2>
+            <p className="text-sm text-be-ink/85 leading-relaxed">
+              Detailed overview of studio culture, restorative communication, wellness guidelines, and how we document student mastery across the year.
+            </p>
+          </div>
+
+          <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm space-y-3">
+            <Users className="w-8 h-8 text-be-gold" />
+            <h2 className="font-editorial text-2xl font-bold text-be-oceanDark">
+              Parent-Teacher Organization (PTO)
+            </h2>
+            <p className="text-sm text-be-ink/85 leading-relaxed">
+              Families are active partners at BE—supporting seasonal celebrations, guest skill-shares, field trips, and community hospitality.
+            </p>
+          </div>
+
+          <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm space-y-3">
+            <MapPin className="w-8 h-8 text-be-ocean" />
+            <h2 className="font-editorial text-2xl font-bold text-be-oceanDark">
+              Campus Location & Direct Contact
+            </h2>
+            <p className="text-sm text-be-ink/85 leading-relaxed">
+              <strong>725 Wall Street, Wentzville, MO 63385</strong>
+              <br />
+              Email:{' '}
+              <a href="mailto:admin@benedicite.net" className="text-be-ocean font-semibold underline">
+                admin@benedicite.net
+              </a>
+            </p>
+            <button
+              type="button"
+              onClick={() => onSelectSection('admissions')}
+              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-be-teal hover:underline pt-1"
+            >
+              Book a Visit →
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -369,10 +751,12 @@ export default function App() {
         )}
 
         {/* LEARNING MAPS VIEW */}
-        {activeSection === 'learning-maps' && <LearningMapsExplorer />}
+        {activeSection === 'learning-maps' && (
+          <BuiltInLearningMapsView onSelectSection={handleSelectSection} />
+        )}
 
         {/* ADMISSIONS VIEW */}
-        {activeSection === 'admissions' && <AdmissionsSection />}
+        {activeSection === 'admissions' && <BuiltInAdmissionsView />}
 
         {/* STUDENT LIFE VIEW */}
         {activeSection === 'student-life' && (
@@ -460,7 +844,9 @@ export default function App() {
         )}
 
         {/* RESOURCES VIEW */}
-        {activeSection === 'resources' && <ResourcesHub />}
+        {activeSection === 'resources' && (
+          <BuiltInResourcesView onSelectSection={handleSelectSection} />
+        )}
       </main>
 
       <Footer onSelectSection={handleSelectSection} />
