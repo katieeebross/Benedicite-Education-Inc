@@ -21,7 +21,9 @@ import {
   Calendar,
   CheckCircle2,
   MapPin,
-  FileText
+  FileText,
+  ExternalLink,
+  Send
 } from 'lucide-react';
 
 const VALID_SECTIONS = [
@@ -430,6 +432,25 @@ function BuiltInAdmissionsView() {
 }
 
 function BuiltInResourcesView({ onSelectSection }) {
+  const [parentName, setParentName] = useState('');
+  const [parentEmail, setParentEmail] = useState('');
+  const [parentMessage, setParentMessage] = useState('');
+  const [sentNotice, setSentNotice] = useState(false);
+
+  const handleParentRequestSubmit = (e) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(
+      `Parent Information & Resources Request${parentName ? ` from ${parentName}` : ''}`
+    );
+    const body = encodeURIComponent(
+      `Parent/Guardian Name: ${parentName || 'Not provided'}\nReply Email: ${
+        parentEmail || 'Not provided'
+      }\n\nRequest / Message:\n${parentMessage}`
+    );
+    window.location.href = `mailto:admin@benedicite.net?subject=${subject}&body=${body}`;
+    setSentNotice(true);
+  };
+
   return (
     <section className="relative py-16 lg:py-24 overflow-hidden">
       <MosaicCornerCluster
@@ -449,57 +470,140 @@ function BuiltInResourcesView({ onSelectSection }) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm space-y-3">
-            <Calendar className="w-8 h-8 text-be-ocean" />
-            <h2 className="font-editorial text-2xl font-bold text-be-oceanDark">
-              2026–2027 School Rhythm & Hours
-            </h2>
-            <p className="text-sm text-be-ink/85 leading-relaxed">
-              Our intentional four-day on-campus schedule (<strong>Monday – Thursday, 8:30 AM – 3:20 PM</strong>) preserves Fridays for family adventures, deep creative projects, and rest.
-            </p>
-          </div>
-
-          <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm space-y-3">
-            <FileText className="w-8 h-8 text-be-teal" />
-            <h2 className="font-editorial text-2xl font-bold text-be-oceanDark">
-              Family Handbook & Mosaic Guide
-            </h2>
-            <p className="text-sm text-be-ink/85 leading-relaxed">
-              Detailed overview of studio culture, restorative communication, wellness guidelines, and how we document student mastery across the year.
-            </p>
-          </div>
-
-          <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm space-y-3">
-            <Users className="w-8 h-8 text-be-gold" />
-            <h2 className="font-editorial text-2xl font-bold text-be-oceanDark">
-              Parent-Teacher Organization (PTO)
-            </h2>
-            <p className="text-sm text-be-ink/85 leading-relaxed">
-              Families are active partners at BE—supporting seasonal celebrations, guest skill-shares, field trips, and community hospitality.
-            </p>
-          </div>
-
-          <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm space-y-3">
-            <MapPin className="w-8 h-8 text-be-ocean" />
-            <h2 className="font-editorial text-2xl font-bold text-be-oceanDark">
-              Campus Location & Direct Contact
-            </h2>
-            <p className="text-sm text-be-ink/85 leading-relaxed">
-              <strong>725 Wall Street, Wentzville, MO 63385</strong>
-              <br />
-              Email:{' '}
-              <a href="mailto:admin@benedicite.net" className="text-be-ocean font-semibold underline">
-                admin@benedicite.net
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          {/* Card 1: 2026-2027 School Calendar and Happenings */}
+          <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm flex flex-col justify-between space-y-4">
+            <div className="space-y-3">
+              <Calendar className="w-8 h-8 text-be-ocean" />
+              <h2 className="font-editorial text-2xl font-bold text-be-oceanDark">
+                2026-2027 School Calendar and Happenings
+              </h2>
+              <p className="text-sm text-be-ink/85 leading-relaxed">
+                Our intentional four-day on-campus schedule (<strong>Monday – Thursday, 8:30 AM – 3:20 PM</strong>) preserves Fridays for family adventures, deep creative projects, and rest. View session dates, breaks, and community happenings below.
+              </p>
+            </div>
+            <div className="pt-2">
+              <a
+                href="/documents/2026-2027-School-Calendar.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-be-ocean text-be-cream text-xs font-bold uppercase tracking-wider hover:bg-be-oceanDark transition"
+              >
+                Open 2026–2027 Calendar (PDF)
+                <ExternalLink className="w-3.5 h-3.5" />
               </a>
-            </p>
-            <button
-              type="button"
-              onClick={() => onSelectSection('admissions')}
-              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-be-teal hover:underline pt-1"
-            >
-              Book a Visit →
-            </button>
+            </div>
+          </div>
+
+          {/* Card 2: Family Handbook and Mosaic Guide */}
+          <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm flex flex-col justify-between space-y-4">
+            <div className="space-y-3">
+              <FileText className="w-8 h-8 text-be-teal" />
+              <h2 className="font-editorial text-2xl font-bold text-be-oceanDark">
+                Family Handbook and Mosaic Guide
+              </h2>
+              <p className="text-sm text-be-ink/85 leading-relaxed">
+                Detailed overview of studio culture, restorative communication, wellness guidelines, and how we document student mastery across the year.
+              </p>
+            </div>
+            <div className="pt-2">
+              <a
+                href="/documents/Family-Handbook-and-Mosaic-Guide.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-be-teal text-white text-xs font-bold uppercase tracking-wider hover:brightness-95 transition"
+              >
+                Open Family Handbook & Mosaic Guide (PDF)
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Card 3: Parent Information request and Resources (Open Submission Form to admin@benedicite.net) */}
+          <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm flex flex-col justify-between space-y-4">
+            <div className="space-y-3">
+              <Users className="w-8 h-8 text-be-gold" />
+              <h2 className="font-editorial text-2xl font-bold text-be-oceanDark">
+                Parent Information request and Resources
+              </h2>
+              <p className="text-sm text-be-ink/85 leading-relaxed">
+                Have a question, PTO skill-share idea, or resource request? Submit your message below and it will be addressed directly to{' '}
+                <a href="mailto:admin@benedicite.net" className="text-be-ocean font-semibold underline">
+                  admin@benedicite.net
+                </a>
+                .
+              </p>
+
+              <form onSubmit={handleParentRequestSubmit} className="space-y-3 pt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    required
+                    value={parentName}
+                    onChange={(e) => setParentName(e.target.value)}
+                    placeholder="Your Name"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-be-sand bg-be-cream/50 text-sm focus:outline-none focus:border-be-ocean"
+                  />
+                  <input
+                    type="email"
+                    required
+                    value={parentEmail}
+                    onChange={(e) => setParentEmail(e.target.value)}
+                    placeholder="Your Email"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-be-sand bg-be-cream/50 text-sm focus:outline-none focus:border-be-ocean"
+                  />
+                </div>
+                <textarea
+                  rows="3"
+                  required
+                  value={parentMessage}
+                  onChange={(e) => setParentMessage(e.target.value)}
+                  placeholder="Write your parent information request, question, or PTO note..."
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-be-sand bg-be-cream/50 text-sm focus:outline-none focus:border-be-ocean"
+                />
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-be-gold text-be-ink text-xs font-bold uppercase tracking-wider hover:brightness-105 transition"
+                  >
+                    <Send className="w-3.5 h-3.5" />
+                    Send to admin@benedicite.net
+                  </button>
+                  {sentNotice && (
+                    <span className="text-xs font-semibold text-be-teal">
+                      Opening your email draft to admin@benedicite.net…
+                    </span>
+                  )}
+                </div>
+              </form>
+            </div>
+          </div>
+
+          {/* Card 4: Campus Location and Direct Contact */}
+          <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm flex flex-col justify-between space-y-4">
+            <div className="space-y-3">
+              <MapPin className="w-8 h-8 text-be-ocean" />
+              <h2 className="font-editorial text-2xl font-bold text-be-oceanDark">
+                Campus Location and Direct Contact
+              </h2>
+              <p className="text-sm text-be-ink/85 leading-relaxed">
+                <strong>725 Wall Street, Wentzville, MO 63385</strong>
+                <br />
+                Email:{' '}
+                <a href="mailto:admin@benedicite.net" className="text-be-ocean font-semibold underline">
+                  admin@benedicite.net
+                </a>
+              </p>
+            </div>
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={() => onSelectSection('admissions')}
+                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-be-teal hover:underline"
+              >
+                BOOK A VISIT →
+              </button>
+            </div>
           </div>
         </div>
       </div>
