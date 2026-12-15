@@ -10,6 +10,27 @@
   }
 }
 
+/* Keep section wrappers transparent so the fixed gradient canvas shows on all pages (including Programs) */
+main > section,
+main > div > section {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Make cards inside ProgramsGrid match the glossy frosted glass panels */
+main section .bg-white,
+main section .bg-be-cream,
+main section .bg-be-parchment {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(250, 247, 240, 0.52) 100%
+  ) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-color: rgba(255, 255, 255, 0.8) !important;
+}
+
 /* Glossy Frosted Glass Panels matching the Glossy UI aesthetic */
 .glossy-panel {
   background: linear-gradient(
