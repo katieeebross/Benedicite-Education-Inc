@@ -19,14 +19,8 @@ import {
   HandHeart,
   GraduationCap,
   Calendar,
-  Layers,
-  Target,
-  Eye,
-  Globe,
   CheckCircle2,
   MapPin,
-  Clock,
-  Mail,
   FileText
 } from 'lucide-react';
 
@@ -217,7 +211,6 @@ function BuiltInLearningMapsView({ onSelectSection }) {
           </p>
         </div>
 
-        {/* Interactive Pillar Selector */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {LEARNING_MAP_PILLARS.map((pillar) => {
             const isSelected = pillar.id === activePillar.id;
@@ -245,7 +238,6 @@ function BuiltInLearningMapsView({ onSelectSection }) {
           })}
         </div>
 
-        {/* Active Pillar Detail Card */}
         <div className="bg-white border-2 border-be-sand rounded-3xl p-8 sm:p-10 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-be-sand">
             <div>
@@ -310,7 +302,6 @@ function BuiltInAdmissionsView() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* 3-Step Admissions Process */}
           <div className="lg:col-span-6 space-y-5">
             <div className="bg-white border-2 border-be-sand rounded-3xl p-6 shadow-sm">
               <span className="text-xs font-bold uppercase tracking-widest text-be-teal">
@@ -349,7 +340,6 @@ function BuiltInAdmissionsView() {
             </div>
           </div>
 
-          {/* Tour Inquiry Form */}
           <div className="lg:col-span-6 bg-white border-2 border-be-sand rounded-3xl p-8 shadow-md">
             <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-be-oceanDark">
               Request a Tour or Info Packet
@@ -573,36 +563,36 @@ export default function App() {
       )}
 
       <main className="flex-1">
-        {/* HOME VIEW: 1/3 Welcome Column + 2/3 Dominant Interactive Mosaic Heart */}
+        {/* HOME VIEW: Compact vertical padding so the entire 1/3 + 2/3 Hero fits above the fold without scrolling */}
         {activeSection === 'home' && (
           <>
-            <section className="relative overflow-hidden pt-8 pb-16 lg:pt-12 lg:pb-24">
+            <section className="relative overflow-hidden py-5 lg:py-7">
               <MosaicCornerCluster
                 position="top-left"
-                className="absolute top-0 left-0 w-44 sm:w-64 opacity-80"
+                className="absolute top-0 left-0 w-40 sm:w-56 opacity-75"
               />
               <MosaicCornerCluster
                 position="top-right"
-                className="absolute top-0 right-0 w-44 sm:w-64 opacity-80"
+                className="absolute top-0 right-0 w-40 sm:w-56 opacity-75"
               />
 
               <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                   {/* LEFT COLUMN: 1/3 Width (4 of 12 columns) */}
-                  <div className="lg:col-span-4 space-y-5">
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-be-sage text-be-teal text-xs font-bold uppercase tracking-widest">
+                  <div className="lg:col-span-4 space-y-4">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-be-sage text-be-teal text-xs font-bold uppercase tracking-widest">
                       <Sparkles className="w-3.5 h-3.5 text-be-gold" />
                       Connect · Trust · Evolve
                     </div>
 
-                    <h1 className="font-editorial text-4xl sm:text-5xl xl:text-[3.35rem] font-bold text-be-oceanDark leading-[1.08] tracking-tight">
+                    <h1 className="font-editorial text-3xl sm:text-4xl xl:text-[3.1rem] font-bold text-be-oceanDark leading-[1.08] tracking-tight">
                       A school experience that grows{' '}
                       <span className="italic text-be-teal underline decoration-be-gold decoration-wavy underline-offset-8">
                         like our learners.
                       </span>
                     </h1>
 
-                    <p className="text-base sm:text-lg text-be-ink/85 leading-relaxed">
+                    <p className="text-sm sm:text-base text-be-ink/85 leading-relaxed">
                       At <strong>Benedicite Education</strong>, our website is more than a collection of pages—it’s a journey through the experiences, relationships, and curiosity that shape each learner’s mosaic.
                     </p>
 
@@ -614,34 +604,34 @@ export default function App() {
                             .getElementById('journey-finder')
                             ?.scrollIntoView({ behavior: 'smooth' });
                         }}
-                        className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-be-ocean text-be-cream font-bold text-sm shadow-md hover:bg-be-oceanDark transition"
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-be-ocean text-be-cream font-bold text-sm shadow-md hover:bg-be-oceanDark transition"
                       >
                         Begin Your Journey
                       </button>
                       <button
                         type="button"
                         onClick={() => handleSelectSection('learning-maps')}
-                        className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-be-cream border-2 border-be-sand text-be-oceanDark font-bold text-sm hover:border-be-ocean transition"
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-be-cream border-2 border-be-sand text-be-oceanDark font-bold text-sm hover:border-be-ocean transition"
                       >
                         Explore Learning Maps
                       </button>
                     </div>
 
-                    <div className="pt-4 border-t border-be-sand grid grid-cols-3 gap-3 text-left">
+                    <div className="pt-3 border-t border-be-sand grid grid-cols-3 gap-3 text-left">
                       <div>
-                        <p className="font-editorial font-bold text-lg text-be-oceanDark">
+                        <p className="font-editorial font-bold text-base sm:text-lg text-be-oceanDark">
                           PK1–12
                         </p>
                         <p className="text-xs text-be-muted">Ages 2½ to 18</p>
                       </div>
                       <div>
-                        <p className="font-editorial font-bold text-lg text-be-teal">
+                        <p className="font-editorial font-bold text-base sm:text-lg text-be-teal">
                           Mastery
                         </p>
                         <p className="text-xs text-be-muted">Play to Purpose</p>
                       </div>
                       <div>
-                        <p className="font-editorial font-bold text-lg text-be-gold">
+                        <p className="font-editorial font-bold text-base sm:text-lg text-be-gold">
                           Wentzville
                         </p>
                         <p className="text-xs text-be-muted">725 Wall Street</p>
