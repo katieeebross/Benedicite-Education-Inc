@@ -1,3 +1,4 @@
+import { MosaicCornerCluster, MosaicCompassMedallion } from './components/MosaicArt';
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import MosaicHeartNav from './components/MosaicHeartNav';
