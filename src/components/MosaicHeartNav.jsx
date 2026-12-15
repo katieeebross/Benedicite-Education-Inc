@@ -63,6 +63,40 @@ const HOVER_CALLOUT_POSITIONS = {
   admissions: { top: '79%', left: '50%' }
 };
 
+/* Color-matched translucent backing tones for each mosaic cluster */
+const REGION_BADGE_TONES = {
+  'our-story': {
+    bg: 'rgba(12, 74, 126, 0.54)',
+    bgHover: 'rgba(12, 74, 126, 0.84)',
+    border: 'rgba(250, 247, 240, 0.45)'
+  },
+  programs: {
+    bg: 'rgba(30, 104, 92, 0.54)',
+    bgHover: 'rgba(30, 104, 92, 0.84)',
+    border: 'rgba(250, 247, 240, 0.45)'
+  },
+  'learning-maps': {
+    bg: 'rgba(46, 125, 92, 0.54)',
+    bgHover: 'rgba(46, 125, 92, 0.84)',
+    border: 'rgba(250, 247, 240, 0.45)'
+  },
+  'student-life': {
+    bg: 'rgba(17, 125, 142, 0.54)',
+    bgHover: 'rgba(17, 125, 142, 0.84)',
+    border: 'rgba(250, 247, 240, 0.45)'
+  },
+  resources: {
+    bg: 'rgba(21, 107, 140, 0.54)',
+    bgHover: 'rgba(21, 107, 140, 0.84)',
+    border: 'rgba(250, 247, 240, 0.45)'
+  },
+  admissions: {
+    bg: 'rgba(10, 62, 107, 0.56)',
+    bgHover: 'rgba(10, 62, 107, 0.86)',
+    border: 'rgba(250, 247, 240, 0.45)'
+  }
+};
+
 function BotanicalMosaicBranch({ mirror = false }) {
   return (
     <g transform={mirror ? 'translate(680, 0) scale(-1, 1)' : undefined}>
@@ -109,55 +143,60 @@ function BotanicalMosaicBranch({ mirror = false }) {
   );
 }
 
-/* Integrated Stained-Glass Typography with subtle lead outline & gold accent */
-function IntegratedMosaicLabel({ x, y, lines, isHighlighted, rotate = 0 }) {
-  return (
-    <g
-      transform={`translate(${x}, ${y}) rotate(${rotate})`}
-      style={{
-        pointerEvents: 'none',
-        transition: 'transform 0.25s ease'
-      }}
-    >
-      {/* Translucent dark stained-glass backing glow for crisp legibility */}
-      <ellipse
-        cx="0"
-        cy={lines.length > 1 ? 2 : -1}
-        rx={lines.length > 1 ? 42 : 46}
-        ry={lines.length > 1 ? 21 : 15}
-        fill={isHighlighted ? 'rgba(13, 47, 74, 0.72)' : 'rgba(13, 47, 74, 0.44)'}
-        stroke={isHighlighted ? '#F6C84C' : 'rgba(250, 247, 240, 0.35)'}
-        strokeWidth={isHighlighted ? '1.5' : '0.8'}
-      />
+/* Integrated Stained-Glass Typography with Color-Matched Translucent Backing & Dock Magnification */
+function IntegratedMosaicLabel({ x, y, lines, sectionId, isHighlighted }) {
+  const tone = REGION_BADGE_TONES[sectionId] || REGION_BADGE_TONES['our-story'];
 
-      {lines.map((line, index) => {
-        const yOffset =
-          lines.length === 1
-            ? 4
-            : index === 0
-            ? -3
-            : 12;
-        return (
-          <text
-            key={index}
-            x="0"
-            y={yOffset}
-            textAnchor="middle"
-            fill={isHighlighted ? '#F9D978' : '#FAF7F0'}
-            fontSize="12.5"
-            fontWeight="800"
-            letterSpacing="0.04em"
-            style={{
-              paintOrder: 'stroke',
-              stroke: 'rgba(10, 35, 56, 0.85)',
-              strokeWidth: '2.5px',
-              strokeLinejoin: 'round'
-            }}
-          >
-            {line}
-          </text>
-        );
-      })}
+  return (
+    <g transform={`translate(${x}, ${y})`} style={{ pointerEvents: 'none' }}>
+      <g
+        style={{
+          transform: isHighlighted ? 'translateY(-4px) scale(1.26)' : 'translateY(0px) scale(1)',
+          transformOrigin: '0px 0px',
+          transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)'
+        }}
+      >
+        {/* Color-matched translucent stained-glass backing */}
+        <ellipse
+          cx="0"
+          cy={lines.length > 1 ? 2 : -1}
+          rx={lines.length > 1 ? 43 : 47}
+          ry={lines.length > 1 ? 21 : 15}
+          fill={isHighlighted ? tone.bgHover : tone.bg}
+          stroke={isHighlighted ? '#F6C84C' : tone.border}
+          strokeWidth={isHighlighted ? '1.6' : '0.9'}
+          style={{ transition: 'fill 200ms ease, stroke 200ms ease' }}
+        />
+
+        {lines.map((line, index) => {
+          const yOffset =
+            lines.length === 1
+              ? 4
+              : index === 0
+              ? -3
+              : 12;
+          return (
+            <text
+              key={index}
+              x="0"
+              y={yOffset}
+              textAnchor="middle"
+              fill={isHighlighted ? '#F9D978' : '#FAF7F0'}
+              fontSize="12.5"
+              fontWeight="800"
+              letterSpacing="0.04em"
+              style={{
+                paintOrder: 'stroke',
+                stroke: 'rgba(10, 35, 56, 0.65)',
+                strokeWidth: '2px',
+                strokeLinejoin: 'round'
+              }}
+            >
+              {line}
+            </text>
+          );
+        })}
+      </g>
     </g>
   );
 }
@@ -198,11 +237,11 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
       },
       className: 'cursor-pointer transition-all duration-300 focus:outline-none',
       style: {
-        opacity: isDimmed ? 0.45 : 1,
+        opacity: isDimmed ? 0.52 : 1,
         filter: isHighlighted
-          ? 'brightness(1.14) drop-shadow(0px 6px 14px rgba(20,83,116,0.36))'
+          ? 'brightness(1.14) drop-shadow(0px 6px 14px rgba(20,83,116,0.34))'
           : 'none',
-        transform: isHighlighted ? 'scale(1.022)' : 'scale(1)',
+        transform: isHighlighted ? 'scale(1.02)' : 'scale(1)',
         transformOrigin: '340px 210px'
       }
     };
@@ -268,50 +307,42 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
           aria-label="Interactive Benedicite Education Stained-Glass Mosaic Heart Navigation"
         >
           <defs>
-            {/* Distinct Palette Gradients for Each of the 6 Heart Regions */}
-            {/* 1. Our Story: Deep Royal Ocean Blue */}
             <linearGradient id="stoneOurStory" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#0C4A7E" />
               <stop offset="55%" stopColor="#1463A3" />
               <stop offset="100%" stopColor="#1D7CC2" />
             </linearGradient>
 
-            {/* 2. Programs: Deep Forest & Emerald Teal */}
             <linearGradient id="stonePrograms" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#1E685C" />
               <stop offset="55%" stopColor="#2E7D6B" />
               <stop offset="100%" stopColor="#439B84" />
             </linearGradient>
 
-            {/* 3. Learning Maps: Luminous Sage & Jade */}
             <linearGradient id="stoneLearningMaps" x1="0" y1="1" x2="1" y2="0">
               <stop offset="0%" stopColor="#358863" />
               <stop offset="55%" stopColor="#4FA379" />
               <stop offset="100%" stopColor="#72BD91" />
             </linearGradient>
 
-            {/* 4. Student Life: Vibrant Turquoise & Aqua */}
             <linearGradient id="stoneStudentLife" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#117D8E" />
               <stop offset="50%" stopColor="#219EA8" />
               <stop offset="100%" stopColor="#46B8BD" />
             </linearGradient>
 
-            {/* 5. Resources: Coastal Cerulean & Teal-Blue */}
             <linearGradient id="stoneResources" x1="1" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#156B8C" />
               <stop offset="55%" stopColor="#2286A6" />
               <stop offset="100%" stopColor="#3DA4BD" />
             </linearGradient>
 
-            {/* 6. Admissions: Rich Midnight Ocean & Sapphire */}
             <linearGradient id="stoneAdmissions" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#0A3E6B" />
               <stop offset="55%" stopColor="#125891" />
               <stop offset="100%" stopColor="#1A73B5" />
             </linearGradient>
 
-            {/* Leaf & Berry Gradients */}
             <linearGradient id="leafSageBlue" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#5AA882" />
               <stop offset="100%" stopColor="#187BA0" />
@@ -338,7 +369,7 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
           <BotanicalMosaicBranch mirror={false} />
           <BotanicalMosaicBranch mirror={true} />
 
-          {/* REGION 1: OUR STORY (Top-Left Lobe — Ocean Blue) */}
+          {/* REGION 1: OUR STORY */}
           <g {...getRegionProps('our-story')}>
             <title>Our Story — The heart behind BE</title>
             <path d="M276 42 C256 36, 236 40, 220 50 L236 86 L282 76 Z" fill="url(#stoneOurStory)" {...getTileStrokeProps('our-story')} />
@@ -352,11 +383,12 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
               x={236}
               y={112}
               lines={['Our Story']}
+              sectionId="our-story"
               isHighlighted={isSectionHighlighted('our-story')}
             />
           </g>
 
-          {/* REGION 2: PROGRAMS (Top-Right Lobe — Forest Teal) */}
+          {/* REGION 2: PROGRAMS */}
           <g {...getRegionProps('programs')}>
             <title>Programs — Every learner has a unique path</title>
             <path d="M404 42 C424 36, 444 40, 460 50 L444 86 L398 76 Z" fill="url(#stonePrograms)" {...getTileStrokeProps('programs')} />
@@ -370,11 +402,12 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
               x={444}
               y={112}
               lines={['Programs']}
+              sectionId="programs"
               isHighlighted={isSectionHighlighted('programs')}
             />
           </g>
 
-          {/* REGION 3: LEARNING MAPS (Center Inner Core — Sage Jade) */}
+          {/* REGION 3: LEARNING MAPS */}
           <g {...getRegionProps('learning-maps')}>
             <title>Learning Maps — Learning isn't linear. It's a mosaic</title>
             <path d="M254 140 L288 126 L306 156 L266 176 Z" fill="url(#stoneLearningMaps)" {...getTileStrokeProps('learning-maps')} />
@@ -388,11 +421,12 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
               x={340}
               y={248}
               lines={['Learning', 'Maps']}
+              sectionId="learning-maps"
               isHighlighted={isSectionHighlighted('learning-maps')}
             />
           </g>
 
-          {/* REGION 4: STUDENT LIFE (Mid-Left Wing — Vibrant Turquoise) */}
+          {/* REGION 4: STUDENT LIFE */}
           <g {...getRegionProps('student-life')}>
             <title>Student Life — Life beyond the classroom</title>
             <path d="M176 192 C182 214, 192 236, 204 256 L236 238 L216 184 Z" fill="url(#stoneStudentLife)" {...getTileStrokeProps('student-life')} />
@@ -403,11 +437,12 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
               x={222}
               y={248}
               lines={['Student', 'Life']}
+              sectionId="student-life"
               isHighlighted={isSectionHighlighted('student-life')}
             />
           </g>
 
-          {/* REGION 5: RESOURCES (Mid-Right Wing — Coastal Cerulean) */}
+          {/* REGION 5: RESOURCES */}
           <g {...getRegionProps('resources')}>
             <title>Resources — Everything families need, all in one place</title>
             <path d="M504 192 C498 214, 488 236, 476 256 L444 238 L464 184 Z" fill="url(#stoneResources)" {...getTileStrokeProps('resources')} />
@@ -418,11 +453,12 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
               x={458}
               y={248}
               lines={['Resources']}
+              sectionId="resources"
               isHighlighted={isSectionHighlighted('resources')}
             />
           </g>
 
-          {/* REGION 6: ADMISSIONS (Lower Heart Point — Midnight Sapphire) */}
+          {/* REGION 6: ADMISSIONS */}
           <g {...getRegionProps('admissions')}>
             <title>Admissions — Choosing a school should feel welcoming</title>
             <path d="M288 264 L318 270 L306 312 L286 298 Z" fill="url(#stoneAdmissions)" {...getTileStrokeProps('admissions')} />
@@ -435,6 +471,7 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
               x={340}
               y={346}
               lines={['Admissions']}
+              sectionId="admissions"
               isHighlighted={isSectionHighlighted('admissions')}
             />
           </g>
