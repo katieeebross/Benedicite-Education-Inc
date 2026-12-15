@@ -16,8 +16,14 @@ export default function Navbar({ activeSection, onSelectSection }) {
   const handleNav = (id) => {
     onSelectSection(id);
     setMobileOpen(false);
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleHeartImgError = (e) => {
+    if (!e.currentTarget.dataset.fallbackTried) {
+      e.currentTarget.dataset.fallbackTried = 'true';
+      e.currentTarget.src = '/BE-Mark-transparent.png';
+    }
   };
 
   return (
@@ -26,22 +32,27 @@ export default function Navbar({ activeSection, onSelectSection }) {
         <Sparkles className="w-3.5 h-3.5 text-be-goldLight shrink-0" />
         <span>
           Now welcoming families for Personal Tours & Observation Days in Wentzville, MO ·{' '}
-          <a href="#admissions" className="underline decoration-be-goldLight underline-offset-2 font-semibold hover:text-be-goldLight">
+          <button
+            type="button"
+            onClick={() => handleNav('admissions')}
+            className="underline decoration-be-goldLight underline-offset-2 font-semibold hover:text-be-goldLight"
+          >
             Book a Visit
-          </a>
+          </button>
         </span>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        {/* Brand Wordmark with Attached BE Heart Logo */}
-        <a
-          href="#top"
-          onClick={() => onSelectSection('home')}
-          className="flex items-center gap-3 group"
+        {/* Brand Wordmark with BE-Mark-transparent.png */}
+        <button
+          type="button"
+          onClick={() => handleNav('home')}
+          className="flex items-center gap-3 group text-left"
         >
           <div className="w-12 h-12 rounded-2xl bg-white border border-be-sand flex items-center justify-center p-1.5 shadow-sm group-hover:rotate-3 transition-transform">
             <img
-              src="/images/be-heart-logo.png"
+              src="/images/BE-Mark-transparent.png"
+              onError={handleHeartImgError}
               alt="Benedicite Education BE Heart Logo"
               className="w-full h-full object-contain"
             />
@@ -59,23 +70,26 @@ export default function Navbar({ activeSection, onSelectSection }) {
               Better. Every Day.
             </p>
           </div>
-        </a>
+        </button>
 
-        {/* Desktop Nav */}
+        {/* Desktop Quick Links */}
         <nav className="hidden lg:flex items-center gap-7">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <button
                 key={item.id}
+                type="button"
                 onClick={() => handleNav(item.id)}
-                className={`text-sm font-medium transition-colors relative py-1 ${
-                  isActive ? 'text-be-ocean font-semibold' : 'text-be-ink/80 hover:text-be-ocean'
+                className={`text-sm font-medium transition-all relative py-1.5 px-2 rounded-lg ${
+                  isActive
+                    ? 'text-be-ocean font-bold bg-be-mist/60'
+                    : 'text-be-ink/80 hover:text-be-ocean hover:bg-be-sand/30'
                 }`}
               >
                 {item.label}
                 {isActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-be-gold rounded-full" />
+                  <span className="absolute bottom-0 left-1 right-1 h-0.5 bg-be-gold rounded-full" />
                 )}
               </button>
             );
@@ -84,20 +98,28 @@ export default function Navbar({ activeSection, onSelectSection }) {
 
         {/* CTA + Mobile Trigger */}
         <div className="flex items-center gap-3">
-          <a
-            href="#journey-finder"
+          <button
+            type="button"
+            onClick={() => {
+              handleNav('home');
+              setTimeout(() => {
+                document.getElementById('journey-finder')?.scrollIntoView({ behavior: 'smooth' });
+              }, 80);
+            }}
             className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3.5 py-2 rounded-full border border-be-ocean/25 text-be-ocean hover:bg-be-mist transition-colors"
           >
             <Compass className="w-3.5 h-3.5" />
             Begin Journey
-          </a>
-          <a
-            href="#admissions"
+          </button>
+          <button
+            type="button"
+            onClick={() => handleNav('admissions')}
             className="inline-flex items-center px-5 py-2.5 rounded-full bg-be-gold text-be-ink font-semibold text-sm shadow-sm hover:brightness-105 transition"
           >
             Visit BE
-          </a>
+          </button>
           <button
+            type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
             className="lg:hidden p-2 rounded-xl text-be-ocean hover:bg-be-sand/50"
             aria-label="Toggle Menu"
@@ -109,16 +131,35 @@ export default function Navbar({ activeSection, onSelectSection }) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-be-cream border-t border-be-sand px-6 py-5 space-y-3">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => handleNav(item.id)}
-              className="block w-full text-left py-2 font-editorial text-lg text-be-oceanDark hover:text-be-teal"
-            >
-              {item.label}
-            </button>
-          ))}
+        <div className="lg:hidden bg-be-cream border-t border-be-sand px-6 py-5 space-y-2">
+          <button
+            type="button"
+            onClick={() => handleNav('home')}
+            className={`block w-full text-left py-2 px-3 rounded-xl font-editorial text-lg ${
+              activeSection === 'home'
+                ? 'bg-be-mist text-be-ocean font-bold'
+                : 'text-be-oceanDark hover:text-be-teal'
+            }`}
+          >
+            Home
+          </button>
+          {navItems.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNav(item.id)}
+                className={`block w-full text-left py-2 px-3 rounded-xl font-editorial text-lg ${
+                  isActive
+                    ? 'bg-be-mist text-be-ocean font-bold border-l-4 border-be-gold'
+                    : 'text-be-oceanDark hover:text-be-teal'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
         </div>
       )}
     </header>
