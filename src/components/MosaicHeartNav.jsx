@@ -194,4 +194,270 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
       style: {
         opacity: isDimmed ? 0.55 : 1,
         filter: isHighlighted
-          ? 'brightness(1.1) drop-shadow(0px 5px 12px rgba(20,83,
+          ? 'brightness(1.1) drop-shadow(0px 5px 12px rgba(20,83,116,0.32))'
+          : 'none',
+        transform: isHighlighted ? 'scale(1.018)' : 'scale(1)',
+        transformOrigin: '340px 210px'
+      }
+    };
+  };
+
+  const calloutPos = hoveredId ? HOVER_CALLOUT_POSITIONS[hoveredId] : null;
+
+  return (
+    <div className="relative bg-be-cream/90 backdrop-blur-sm border-2 border-be-sand rounded-[2.25rem] p-5 sm:p-7 shadow-md overflow-hidden">
+      <div
+        className="pointer-events-none absolute -top-12 -left-12 w-44 h-44 rounded-full opacity-35 blur-2xl"
+        style={{ background: 'radial-gradient(circle, #4FA3A5, transparent 70%)' }}
+      />
+      <div
+        className="pointer-events-none absolute -bottom-12 -right-12 w-44 h-44 rounded-full opacity-35 blur-2xl"
+        style={{ background: 'radial-gradient(circle, #145374, transparent 70%)' }}
+      />
+
+      <div className="flex items-center justify-between gap-2 mb-2">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-be-teal">
+          <Sparkles className="w-3.5 h-3.5 text-be-gold" />
+          Interactive Mosaic Map
+        </span>
+        <span className="text-[11px] font-semibold text-be-ocean">
+          Click any section pill to explore
+        </span>
+      </div>
+
+      <div className="relative w-full max-w-[540px] mx-auto">
+        {/* Floating On-Heart Hover Callout Badge */}
+        {hoveredDetails && calloutPos && (
+          <div
+            className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-1/2 transition-all duration-200"
+            style={{ top: calloutPos.top, left: calloutPos.left }}
+          >
+            <div className="bg-be-oceanDark/95 text-be-cream backdrop-blur-md border-2 border-be-gold shadow-xl rounded-2xl px-3.5 py-2 text-center min-w-[175px] max-w-[225px]">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-be-goldLight">
+                Explore Section
+              </p>
+              <p className="font-editorial font-bold text-sm sm:text-base text-white leading-tight mt-0.5">
+                {hoveredDetails.title}
+              </p>
+              <p className="text-[11px] text-be-cream/90 leading-snug mt-0.5">
+                {hoveredDetails.subtitle}
+              </p>
+            </div>
+          </div>
+        )}
+
+        <svg
+          viewBox="0 0 680 430"
+          className="w-full h-auto select-none"
+          role="img"
+          aria-label="Interactive Benedicite Education Stained-Glass Mosaic Heart Navigation"
+        >
+          <defs>
+            <linearGradient id="stoneOcean" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#0D4F8B" />
+              <stop offset="55%" stopColor="#166EB5" />
+              <stop offset="100%" stopColor="#1D88C9" />
+            </linearGradient>
+            <linearGradient id="stoneOceanDeep" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#0B4375" />
+              <stop offset="100%" stopColor="#1976B8" />
+            </linearGradient>
+            <linearGradient id="stoneTeal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#128A96" />
+              <stop offset="50%" stopColor="#23A8AC" />
+              <stop offset="100%" stopColor="#46BFC0" />
+            </linearGradient>
+            <linearGradient id="stoneSage" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stopColor="#287B58" />
+              <stop offset="55%" stopColor="#439C6E" />
+              <stop offset="100%" stopColor="#6BB583" />
+            </linearGradient>
+
+            <linearGradient id="leafSageBlue" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#5AA882" />
+              <stop offset="100%" stopColor="#187BA0" />
+            </linearGradient>
+            <linearGradient id="leafTeal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#22999E" />
+              <stop offset="100%" stopColor="#105E96" />
+            </linearGradient>
+            <linearGradient id="leafOcean" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#1B82B8" />
+              <stop offset="100%" stopColor="#0D4B82" />
+            </linearGradient>
+            <radialGradient id="berryGold" cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stopColor="#F5CA5C" />
+              <stop offset="65%" stopColor="#D9931E" />
+              <stop offset="100%" stopColor="#9C6208" />
+            </radialGradient>
+            <radialGradient id="berryOcean" cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stopColor="#52B2D8" />
+              <stop offset="100%" stopColor="#0D4B82" />
+            </radialGradient>
+          </defs>
+
+          <BotanicalMosaicBranch mirror={false} />
+          <BotanicalMosaicBranch mirror={true} />
+
+          {/* REGION 1: OUR STORY */}
+          <g {...getRegionProps('our-story')}>
+            <title>Our Story — The heart behind BE</title>
+            <path d="M276 42 C256 36, 236 40, 220 50 L236 86 L282 76 Z" fill="url(#stoneOcean)" />
+            <path d="M284 44 L318 68 L302 98 L288 78 Z" fill="url(#stoneTeal)" />
+            <path d="M212 56 C192 70, 178 90, 172 112 L212 122 L228 92 Z" fill="url(#stoneOceanDeep)" />
+            <path d="M236 94 L278 84 L286 116 L246 130 Z" fill="url(#stoneSage)" />
+            <path d="M292 86 L326 110 L312 142 L292 120 Z" fill="url(#stoneTeal)" />
+            <path d="M170 120 C166 142, 168 164, 174 184 L214 176 L210 130 Z" fill="url(#stoneTeal)" />
+            <path d="M218 132 L246 138 L254 176 L220 174 Z" fill="url(#stoneOcean)" />
+            <MosaicPillLabel
+              x={232}
+              y={110}
+              width={94}
+              label="Our Story"
+              isHighlighted={isSectionHighlighted('our-story')}
+            />
+          </g>
+
+          {/* REGION 2: PROGRAMS */}
+          <g {...getRegionProps('programs')}>
+            <title>Programs — Every learner has a unique path</title>
+            <path d="M404 42 C424 36, 444 40, 460 50 L444 86 L398 76 Z" fill="url(#stoneOceanDeep)" />
+            <path d="M396 44 L362 68 L378 98 L392 78 Z" fill="url(#stoneTeal)" />
+            <path d="M468 56 C488 70, 502 90, 508 112 L468 122 L452 92 Z" fill="url(#stoneOcean)" />
+            <path d="M444 94 L402 84 L394 116 L434 130 Z" fill="url(#stoneSage)" />
+            <path d="M388 86 L354 110 L368 142 L388 120 Z" fill="url(#stoneOcean)" />
+            <path d="M510 120 C514 142, 512 164, 506 184 L466 176 L470 130 Z" fill="url(#stoneTeal)" />
+            <path d="M462 132 L434 138 L426 176 L460 174 Z" fill="url(#stoneTeal)" />
+            <MosaicPillLabel
+              x={448}
+              y={110}
+              width={94}
+              label="Programs"
+              isHighlighted={isSectionHighlighted('programs')}
+            />
+          </g>
+
+          {/* REGION 3: LEARNING MAPS */}
+          <g {...getRegionProps('learning-maps')}>
+            <title>Learning Maps — Learning isn't linear. It's a mosaic</title>
+            <path d="M254 140 L288 126 L306 156 L266 176 Z" fill="url(#stoneSage)" />
+            <path d="M426 140 L392 126 L374 156 L414 176 Z" fill="url(#stoneSage)" />
+            <path d="M258 184 L294 182 L286 218 L256 214 Z" fill="url(#stoneTeal)" />
+            <path d="M422 184 L386 182 L394 218 L424 214 Z" fill="url(#stoneSage)" />
+            <path d="M294 226 L326 222 L318 262 L288 254 Z" fill="url(#stoneSage)" />
+            <path d="M386 226 L354 222 L362 262 L392 254 Z" fill="url(#stoneTeal)" />
+            <path d="M326 268 L354 268 L340 298 Z" fill="url(#stoneSage)" />
+            <MosaicPillLabel
+              x={340}
+              y={246}
+              width={118}
+              label="Learning Maps"
+              isHighlighted={isSectionHighlighted('learning-maps')}
+            />
+          </g>
+
+          {/* REGION 4: STUDENT LIFE */}
+          <g {...getRegionProps('student-life')}>
+            <title>Student Life — Life beyond the classroom</title>
+            <path d="M176 192 C182 214, 192 236, 204 256 L236 238 L216 184 Z" fill="url(#stoneOcean)" />
+            <path d="M222 184 L250 184 L250 222 L238 232 Z" fill="url(#stoneSage)" />
+            <path d="M208 264 C222 284, 238 304, 256 322 L282 296 L242 246 Z" fill="url(#stoneTeal)" />
+            <path d="M250 242 L282 256 L278 288 L248 250 Z" fill="url(#stoneSage)" />
+            <MosaicPillLabel
+              x={222}
+              y={248}
+              width={106}
+              label="Student Life"
+              isHighlighted={isSectionHighlighted('student-life')}
+            />
+          </g>
+
+          {/* REGION 5: RESOURCES */}
+          <g {...getRegionProps('resources')}>
+            <title>Resources — Everything families need, all in one place</title>
+            <path d="M504 192 C498 214, 488 236, 476 256 L444 238 L464 184 Z" fill="url(#stoneTeal)" />
+            <path d="M458 184 L430 184 L430 222 L442 232 Z" fill="url(#stoneTeal)" />
+            <path d="M472 264 C458 284, 442 304, 424 322 L398 296 L438 246 Z" fill="url(#stoneOcean)" />
+            <path d="M430 242 L398 256 L402 288 L432 250 Z" fill="url(#stoneSage)" />
+            <MosaicPillLabel
+              x={458}
+              y={248}
+              width={98}
+              label="Resources"
+              isHighlighted={isSectionHighlighted('resources')}
+            />
+          </g>
+
+          {/* REGION 6: ADMISSIONS */}
+          <g {...getRegionProps('admissions')}>
+            <title>Admissions — Choosing a school should feel welcoming</title>
+            <path d="M288 264 L318 270 L306 312 L286 298 Z" fill="url(#stoneTeal)" />
+            <path d="M392 264 L362 270 L374 312 L394 298 Z" fill="url(#stoneOceanDeep)" />
+            <path d="M324 274 L340 306 L356 274 L346 326 L334 326 Z" fill="url(#stoneTeal)" />
+            <path d="M262 328 C278 344, 294 358, 310 372 L328 344 L288 306 Z" fill="url(#stoneOcean)" />
+            <path d="M418 328 C402 344, 386 358, 370 372 L352 344 L392 306 Z" fill="url(#stoneOceanDeep)" />
+            <path d="M334 334 L346 334 L364 378 L340 404 L316 378 Z" fill="url(#stoneOcean)" />
+            <MosaicPillLabel
+              x={340}
+              y={344}
+              width={104}
+              label="Admissions"
+              isHighlighted={isSectionHighlighted('admissions')}
+            />
+          </g>
+
+          {/* CENTER FACETED 3D GOLD STAR */}
+          <g
+            onClick={() => onSelectSection('learning-maps')}
+            onMouseEnter={() => setHoveredId('learning-maps')}
+            onMouseLeave={() => setHoveredId(null)}
+            className="cursor-pointer transition-transform duration-300 hover:scale-110"
+            style={{ transformOrigin: '340px 180px' }}
+          >
+            <title>The BE Learning Mosaic — Click to explore Learning Maps</title>
+            <polygon points="340,126 340,182 328,168" fill="#F6C84C" />
+            <polygon points="340,126 352,168 340,182" fill="#C98212" />
+            <polygon points="392,166 340,182 352,168" fill="#F4C142" />
+            <polygon points="392,166 358,190 340,182" fill="#B8720B" />
+            <polygon points="372,226 340,182 358,190" fill="#E8A628" />
+            <polygon points="372,226 340,202 340,182" fill="#A86307" />
+            <polygon points="308,226 340,202 340,182" fill="#E5A224" />
+            <polygon points="308,226 322,190 340,182" fill="#B5700A" />
+            <polygon points="288,166 322,190 340,182" fill="#C78012" />
+            <polygon points="288,166 328,168 340,182" fill="#FAD266" />
+          </g>
+        </svg>
+      </div>
+
+      {/* Live Hover/Active Section Preview Bar */}
+      <div className="mt-3 pt-4 border-t border-be-sand flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div className="flex items-center gap-2">
+            <span
+              className="w-3 h-3 rounded-full shrink-0"
+              style={{ backgroundColor: activeDetails.color || '#145374' }}
+            />
+            <h3 className="font-editorial text-lg sm:text-xl font-bold text-be-oceanDark">
+              {activeDetails.title}
+            </h3>
+            <span className="text-xs font-semibold text-be-teal">
+              · {activeDetails.subtitle}
+            </span>
+          </div>
+          <p className="text-xs sm:text-sm text-be-ink/80 mt-1">
+            {activeDetails.description}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => onSelectSection(activeDetails.id)}
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-be-ocean text-be-cream text-xs font-bold uppercase tracking-wider hover:bg-be-oceanDark transition shrink-0"
+        >
+          Open {activeDetails.title}
+          <ArrowRight className="w-3.5 h-3.5" />
+        </button>
+      </div>
+    </div>
+  );
+}
