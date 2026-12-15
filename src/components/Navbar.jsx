@@ -22,11 +22,10 @@ export default function Navbar({ activeSection, onSelectSection }) {
 
   return (
     <header className="sticky top-0 z-50 bg-be-cream/95 backdrop-blur-md border-b border-be-sand">
-      {/* Top editorial announcement strip inspired by Plant Studio */}
       <div className="bg-be-ocean text-be-cream text-xs py-2 px-4 text-center tracking-wide flex items-center justify-center gap-2">
         <Sparkles className="w-3.5 h-3.5 text-be-goldLight shrink-0" />
         <span>
-          Now welcoming families for Personal Tours &amp; Observation Days in Wentzville, MO ·{' '}
+          Now welcoming families for Personal Tours & Observation Days in Wentzville, MO ·{' '}
           <a href="#admissions" className="underline decoration-be-goldLight underline-offset-2 font-semibold hover:text-be-goldLight">
             Book a Visit
           </a>
@@ -34,25 +33,18 @@ export default function Navbar({ activeSection, onSelectSection }) {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        {/* Brand Wordmark */}
+        {/* Brand Wordmark with Attached BE Heart Logo */}
         <a
           href="#top"
           onClick={() => onSelectSection('home')}
           className="flex items-center gap-3 group"
         >
-          <div className="w-11 h-11 rounded-2xl bg-be-ocean flex items-center justify-center shadow-sm group-hover:rotate-3 transition-transform">
-            <svg viewBox="0 0 40 40" className="w-7 h-7" fill="none">
-              <path
-                d="M20 35C20 35 6 25.5 6 14.5C6 9.8 9.8 6 14.5 6C17.2 6 19.6 7.3 20 9.2C20.4 7.3 22.8 6 25.5 6C30.2 6 34 9.8 34 14.5C34 25.5 20 35 20 35Z"
-                fill="#4FA3A5"
-                stroke="#FAF7F0"
-                strokeWidth="2"
-              />
-              <polygon
-                points="20,11 22,17 28,17 23,21 25,27 20,23 15,27 17,21 12,17 18,17"
-                fill="#D99B26"
-              />
-            </svg>
+          <div className="w-12 h-12 rounded-2xl bg-white border border-be-sand flex items-center justify-center p-1.5 shadow-sm group-hover:rotate-3 transition-transform">
+            <img
+              src="/images/be-heart-logo.png"
+              alt="Benedicite Education BE Heart Logo"
+              className="w-full h-full object-contain"
+            />
           </div>
           <div>
             <div className="flex items-baseline gap-1.5">
