@@ -4,7 +4,7 @@ import { Sprout, Sparkles } from 'lucide-react';
 
 export default function ProgramsGrid() {
   return (
-    <section id="programs" className="py-24 px-4 sm:px-6 lg:px-8 bg-be-cream border-b border-be-sand">
+    <section id="programs" className="py-24 px-4 sm:px-6 lg:px-8 bg-be-cream mosaic-bg-pattern border-b border-be-sand">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
           <div>
@@ -21,13 +21,21 @@ export default function ProgramsGrid() {
           </p>
         </div>
 
-        {/* 2x2 Color-Blocked Collage Grid with Authentic Learner Photography */}
+        {/* 2x2 Mosaic Collage Grid with Authentic Learner Photography */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {PROGRAMS.map((prog) => (
             <div
               key={prog.id}
-              className={`${prog.accentBg} border ${prog.accentBorder} rounded-[2rem] overflow-hidden flex flex-col justify-between transition-transform hover:-translate-y-1 shadow-sm`}
+              className={`${prog.accentBg} border-2 ${prog.accentBorder} rounded-[2rem] overflow-hidden flex flex-col justify-between transition-transform hover:-translate-y-1 shadow-sm relative`}
             >
+              {/* Mosaic Tile Top Ribbon */}
+              <div className="grid grid-cols-4 h-2 w-full">
+                <div className="bg-be-ocean" />
+                <div className="bg-be-teal" />
+                <div className="bg-be-watercolor" />
+                <div className="bg-be-gold" />
+              </div>
+
               {/* Program Photo Header */}
               <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-be-sand/40">
                 <img
@@ -52,10 +60,6 @@ export default function ProgramsGrid() {
                   <h3 className="font-editorial text-2xl sm:text-3xl font-bold text-be-oceanDark mb-3">
                     {prog.title}
                   </h3>
-
-                  <blockquote className="font-editorial italic text-be-ocean text-base sm:text-lg mb-4 border-l-2 border-be-gold pl-4">
-                    {prog.quote}
-                  </blockquote>
 
                   <p className="text-be-ink/85 text-sm sm:text-base leading-relaxed mb-6">
                     {prog.description}
