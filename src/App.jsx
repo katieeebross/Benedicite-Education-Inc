@@ -957,9 +957,11 @@ export default function App() {
                       Connect · Trust · Evolve
                     </div>
 
-                    <h1 className="font-editorial text-3xl sm:text-4xl xl:text-[2.95rem] font-bold text-be-oceanDark leading-[1.24] tracking-tight">
-                      A school experience that grows{' '}
-                      <span className="relative inline-block italic text-be-teal pb-2">
+                    <h1 className="font-editorial text-3xl sm:text-4xl xl:text-[2.85rem] font-bold text-be-oceanDark leading-[1.28] tracking-tight">
+                      <span className="block">A school</span>
+                      <span className="block">experience that</span>
+                      <span className="block">grows</span>
+                      <span className="relative inline-block italic text-be-teal mt-1.5 pb-2.5 leading-[1.15]">
                         like our learners.
                         <svg
                           viewBox="0 0 260 14"
