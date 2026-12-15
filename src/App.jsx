@@ -601,7 +601,6 @@ function BuiltInResourcesView({ onSelectSection }) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-          {/* Card 1: 2026-2027 School Calendar and Happenings */}
           <div className="glossy-panel rounded-3xl p-7 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <Calendar className="w-8 h-8 text-be-ocean" />
@@ -624,7 +623,6 @@ function BuiltInResourcesView({ onSelectSection }) {
             </div>
           </div>
 
-          {/* Card 2: Family Handbook and Mosaic Guide */}
           <div className="glossy-panel rounded-3xl p-7 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <FileText className="w-8 h-8 text-be-teal" />
@@ -647,7 +645,6 @@ function BuiltInResourcesView({ onSelectSection }) {
             </div>
           </div>
 
-          {/* Card 3: Parent Information request and Resources */}
           <div className="glossy-panel rounded-3xl p-7 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <Users className="w-8 h-8 text-be-gold" />
@@ -707,7 +704,6 @@ function BuiltInResourcesView({ onSelectSection }) {
             </div>
           </div>
 
-          {/* Card 4: Campus Location and Direct Contact */}
           <div className="glossy-panel rounded-3xl p-7 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <MapPin className="w-8 h-8 text-be-ocean" />
@@ -738,7 +734,6 @@ function BuiltInResourcesView({ onSelectSection }) {
         </div>
       </div>
 
-      {/* FULL ATTACHED DOCUMENT MODAL */}
       {activeDocModal && (
         <div
           className="fixed inset-0 z-50 bg-be-oceanDark/60 backdrop-blur-md flex items-center justify-center p-4"
@@ -878,7 +873,6 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen flex flex-col text-be-ink font-sans selection:bg-be-gold/30">
-      {/* FIXED BLURRED TRANSLUCENT AMBIENT BACKGROUND ACROSS ALL PAGES */}
       <div
         className="fixed inset-0 -z-10 pointer-events-none overflow-hidden"
         style={{
@@ -935,7 +929,6 @@ export default function App() {
       )}
 
       <main className="flex-1">
-        {/* HOME VIEW */}
         {activeSection === 'home' && (
           <>
             <section className="relative overflow-hidden py-5 lg:py-7">
@@ -950,7 +943,6 @@ export default function App() {
 
               <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-                  {/* LEFT COLUMN: 1/3 Width (4 of 12 columns) */}
                   <div className="lg:col-span-4 space-y-5">
                     <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glossy-pill text-be-teal text-xs font-bold uppercase tracking-widest">
                       <Sparkles className="w-3.5 h-3.5 text-be-gold" />
@@ -1027,7 +1019,6 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* RIGHT COLUMN: Dominant 2/3 Width Interactive Mosaic Map (8 of 12 columns) */}
                   <div className="lg:col-span-8">
                     <MosaicHeartNav
                       activeSection={activeSection}
@@ -1042,7 +1033,6 @@ export default function App() {
           </>
         )}
 
-        {/* OUR STORY VIEW */}
         {activeSection === 'our-story' && (
           <section className="relative py-16 lg:py-24 overflow-hidden">
             <MosaicCornerCluster
@@ -1123,22 +1113,16 @@ export default function App() {
           </section>
         )}
 
-        {/* PROGRAMS VIEW (Transparent wrapper so ambient gradient shines through) */}
         {activeSection === 'programs' && (
-          <div className="[&>section]:!bg-transparent [&>div]:!bg-transparent">
-            <ProgramsGrid onSelectSection={handleSelectSection} />
-          </div>
+          <ProgramsGrid onSelectSection={handleSelectSection} />
         )}
 
-        {/* LEARNING MAPS VIEW */}
         {activeSection === 'learning-maps' && (
           <BuiltInLearningMapsView onSelectSection={handleSelectSection} />
         )}
 
-        {/* ADMISSIONS VIEW */}
         {activeSection === 'admissions' && <BuiltInAdmissionsView />}
 
-        {/* STUDENT LIFE VIEW */}
         {activeSection === 'student-life' && (
           <section className="relative py-16 lg:py-24 overflow-hidden">
             <MosaicCornerCluster
@@ -1184,4 +1168,51 @@ export default function App() {
                   <h3 className="font-editorial text-xl font-bold text-be-oceanDark">
                     Running Club & Movement
                   </h3>
-                  <p className="mt-2 text-sm text-be-ink/8
+                  <p className="mt-2 text-sm text-be-ink/80 leading-relaxed">
+                    Goal-setting, endurance, physical wellness, and joyful outdoor play built into the rhythm of our four-day school week.
+                  </p>
+                </div>
+
+                <div className="glossy-panel rounded-3xl p-7">
+                  <BookOpen className="w-8 h-8 text-be-teal mb-3" />
+                  <h3 className="font-editorial text-xl font-bold text-be-oceanDark">
+                    American Sign Language (ASL)
+                  </h3>
+                  <p className="mt-2 text-sm text-be-ink/80 leading-relaxed">
+                    Expressive communication, visual language fluency, and inclusive community connection across age levels.
+                  </p>
+                </div>
+
+                <div className="glossy-panel rounded-3xl p-7">
+                  <HandHeart className="w-8 h-8 text-be-ocean mb-3" />
+                  <h3 className="font-editorial text-xl font-bold text-be-oceanDark">
+                    Service & Community Stewardship
+                  </h3>
+                  <p className="mt-2 text-sm text-be-ink/80 leading-relaxed">
+                    Learner-led service projects, peer mentorship, and meaningful partnerships throughout Wentzville and St. Charles County.
+                  </p>
+                </div>
+
+                <div className="glossy-panel rounded-3xl p-7">
+                  <Users className="w-8 h-8 text-be-gold mb-3" />
+                  <h3 className="font-editorial text-xl font-bold text-be-oceanDark">
+                    Student Leadership & Governance
+                  </h3>
+                  <p className="mt-2 text-sm text-be-ink/80 leading-relaxed">
+                    Daily community circles, conflict resolution, and authentic voice in shaping studio agreements and school-wide traditions.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {activeSection === 'resources' && (
+          <BuiltInResourcesView onSelectSection={handleSelectSection} />
+        )}
+      </main>
+
+      <Footer onSelectSection={handleSelectSection} />
+    </div>
+  );
+}
