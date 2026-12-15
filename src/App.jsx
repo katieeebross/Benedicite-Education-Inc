@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import MosaicHeartNav from './components/MosaicHeartNav';
-import JourneyFinder from './components/JourneyFinder';
 import ProgramsGrid from './components/ProgramsGrid';
 import LearningMapsExplorer from './components/LearningMapsExplorer';
 import AdmissionsSection from './components/AdmissionsSection';
@@ -20,7 +19,9 @@ import {
   ChevronRight,
   Palette,
   Activity,
-  HandHeart
+  HandHeart,
+  GraduationCap,
+  Calendar
 } from 'lucide-react';
 
 const VALID_SECTIONS = [
@@ -32,6 +33,107 @@ const VALID_SECTIONS = [
   'student-life',
   'resources'
 ];
+
+const JOURNEY_PATHS = [
+  {
+    id: 'early-childhood',
+    ageLabel: 'Ages 2½ – 6 (PK1)',
+    title: 'Primary Studio',
+    summary:
+      'Joyful sensory exploration, practical life independence, foundational literacy & numeracy, and outdoor discovery.',
+    targetSection: 'programs',
+    cta: 'Explore Primary (PK1)',
+    accent: 'border-be-teal/40 bg-be-sage/35'
+  },
+  {
+    id: 'elementary',
+    ageLabel: 'Ages 6 – 12',
+    title: 'Elementary Studio',
+    summary:
+      'Multi-age project inquiry, Individualized Learning Plans, Geometry City, ASL, and mastery-based growth.',
+    targetSection: 'programs',
+    cta: 'Explore Elementary',
+    accent: 'border-be-ocean/35 bg-be-mist/50'
+  },
+  {
+    id: 'adolescent',
+    ageLabel: 'Ages 12 – 18',
+    title: 'Middle & High School',
+    summary:
+      'Real-world leadership, Socratic seminars, internships, personalized high school pathways, and college/career readiness.',
+    targetSection: 'programs',
+    cta: 'Explore Adolescent & HS',
+    accent: 'border-be-gold/45 bg-be-goldLight/20'
+  },
+  {
+    id: 'visit',
+    ageLabel: 'Prospective Families',
+    title: 'Schedule a Visit',
+    summary:
+      'Walk our Wentzville studios at 725 Wall Street, observe learners in action, and explore tuition options.',
+    targetSection: 'admissions',
+    cta: 'Book a Personal Tour',
+    accent: 'border-be-sand bg-white'
+  }
+];
+
+function BuiltInJourneyFinder({ onSelectSection }) {
+  return (
+    <section
+      id="journey-finder"
+      className="py-16 lg:py-20 bg-be-parchment/70 border-y border-be-sand"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-be-teal mb-2">
+            Find Your Learner’s Path
+          </p>
+          <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-be-oceanDark">
+            Where Does Your Family’s Journey Begin?
+          </h2>
+          <p className="mt-3 text-sm sm:text-base text-be-ink/80">
+            Select your child’s stage or book a studio visit to explore how Benedicite Education personalizes learning from Primary through High School.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {JOURNEY_PATHS.map((path) => (
+            <div
+              key={path.id}
+              className={`rounded-3xl border-2 p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition ${path.accent}`}
+            >
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-be-ocean">
+                  {path.id === 'visit' ? (
+                    <Calendar className="w-3.5 h-3.5 text-be-gold" />
+                  ) : (
+                    <GraduationCap className="w-3.5 h-3.5 text-be-teal" />
+                  )}
+                  {path.ageLabel}
+                </span>
+                <h3 className="font-editorial text-2xl font-bold text-be-oceanDark mt-2">
+                  {path.title}
+                </h3>
+                <p className="mt-2.5 text-sm text-be-ink/85 leading-relaxed">
+                  {path.summary}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onSelectSection(path.targetSection)}
+                className="mt-6 inline-flex items-center justify-between w-full px-4 py-3 rounded-2xl bg-be-ocean text-be-cream text-xs font-bold uppercase tracking-wider hover:bg-be-oceanDark transition"
+              >
+                <span>{path.cta}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
@@ -176,7 +278,7 @@ export default function App() {
               </div>
             </section>
 
-            <JourneyFinder onSelectSection={handleSelectSection} />
+            <BuiltInJourneyFinder onSelectSection={handleSelectSection} />
           </>
         )}
 
