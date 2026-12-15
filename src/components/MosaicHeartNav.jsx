@@ -53,7 +53,6 @@ const FALLBACK_SECTIONS = [
   }
 ];
 
-/* Coordinates for floating hover callout over each region */
 const HOVER_CALLOUT_POSITIONS = {
   'our-story': { top: '11%', left: '28%' },
   programs: { top: '11%', left: '72%' },
@@ -63,7 +62,6 @@ const HOVER_CALLOUT_POSITIONS = {
   admissions: { top: '79%', left: '50%' }
 };
 
-/* Color-matched translucent backing tones for each mosaic cluster */
 const REGION_BADGE_TONES = {
   'our-story': {
     bg: 'rgba(12, 74, 126, 0.56)',
@@ -143,7 +141,6 @@ function BotanicalMosaicBranch({ mirror = false }) {
   );
 }
 
-/* Integrated Stained-Glass Typography with Color-Matched Translucent Backing & Dock Magnification */
 function IntegratedMosaicLabel({ x, y, lines, sectionId, isHighlighted }) {
   const tone = REGION_BADGE_TONES[sectionId] || REGION_BADGE_TONES['our-story'];
 
@@ -258,8 +255,7 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
   const calloutPos = hoveredId ? HOVER_CALLOUT_POSITIONS[hoveredId] : null;
 
   return (
-    <div className="relative bg-be-cream/95 backdrop-blur-md border-2 border-be-sand rounded-[2.75rem] p-6 sm:p-10 lg:p-12 shadow-xl overflow-hidden">
-      {/* Ambient watercolor corner glows */}
+    <div className="relative bg-be-cream/95 backdrop-blur-md border-2 border-be-sand rounded-[2.5rem] p-5 sm:p-7 lg:p-8 shadow-xl overflow-hidden">
       <div
         className="pointer-events-none absolute -top-16 -left-16 w-64 h-64 rounded-full opacity-40 blur-3xl"
         style={{ background: 'radial-gradient(circle, #4FA3A5, transparent 70%)' }}
@@ -269,8 +265,8 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
         style={{ background: 'radial-gradient(circle, #145374, transparent 70%)' }}
       />
 
-      {/* Top Interactive Navigation Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-be-sand/80">
+      {/* Top Interactive Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2 pb-2.5 border-b border-be-sand/80">
         <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-be-teal">
           <Sparkles className="w-4 h-4 text-be-gold" />
           Interactive BE Mosaic Navigation
@@ -280,9 +276,8 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
         </span>
       </div>
 
-      {/* Hero-Scale Centered Stained-Glass Heart SVG */}
-      <div className="relative w-full max-w-[780px] mx-auto my-2">
-        {/* Floating On-Heart Hover Callout Badge */}
+      {/* Full-Width Stained-Glass Heart SVG filling the 2/3 Panel */}
+      <div className="relative w-full max-w-none mx-auto">
         {hoveredDetails && calloutPos && (
           <div
             className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-1/2 transition-all duration-200"
@@ -303,7 +298,7 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
         )}
 
         <svg
-          viewBox="0 0 680 430"
+          viewBox="15 30 650 385"
           className="w-full h-auto select-none"
           role="img"
           aria-label="Interactive Benedicite Education Stained-Glass Mosaic Heart Navigation"
@@ -502,7 +497,7 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
       </div>
 
       {/* Live Hover/Active Section Preview Bar */}
-      <div className="mt-4 pt-5 border-t border-be-sand flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/60 rounded-2xl p-4 sm:px-6">
+      <div className="mt-3 pt-4 border-t border-be-sand flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/65 rounded-2xl p-4 sm:px-6">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <span
@@ -516,7 +511,7 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
               · {activeDetails.subtitle}
             </span>
           </div>
-          <p className="text-sm sm:text-base text-be-ink/85 mt-1.5 leading-relaxed">
+          <p className="text-sm sm:text-base text-be-ink/85 mt-1 leading-relaxed">
             {activeDetails.description}
           </p>
         </div>
