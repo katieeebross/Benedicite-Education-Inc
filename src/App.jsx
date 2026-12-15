@@ -23,7 +23,9 @@ import {
   MapPin,
   FileText,
   ExternalLink,
-  Send
+  Send,
+  X,
+  Printer
 } from 'lucide-react';
 
 const VALID_SECTIONS = [
@@ -126,6 +128,137 @@ const LEARNING_MAP_PILLARS = [
       'Daily peer mentorship across multi-age studios',
       'Learner-led community agreements and conflict resolution',
       'Service learning and environmental stewardship projects'
+    ]
+  }
+];
+
+const CALENDAR_2026_2027 = [
+  {
+    month: 'December 2026',
+    events: [
+      { date: 'Dec 11, 2026', time: '6:30 PM – 7:30 PM', event: 'Rainbow Fish Performance', category: 'Family Event' },
+      { date: 'Dec 14, 2026', time: 'All day', event: 'Beginning of Stuco Spirit Week', category: 'School Event' },
+      { date: 'Dec 15, 2026', time: 'All day', event: 'Krispy Kreme Fundraiser', category: 'Family Event' },
+      { date: 'Dec 15, 2026', time: '1:00 PM – 2:00 PM', event: 'AD Wing Career Fair', category: 'School Event' },
+      { date: 'Dec 17, 2026', time: '6:00 PM – 8:00 PM', event: 'Christmas Program', category: 'Family Event' },
+      { date: 'Dec 21 – Dec 31, 2026', time: 'All day', event: 'Christmas Break — No School', category: 'No School' }
+    ]
+  },
+  {
+    month: 'January 2027',
+    events: [
+      { date: 'Jan 1 – Jan 4, 2027', time: 'All day', event: 'Christmas Break — No School', category: 'No School' },
+      { date: 'Jan 5, 2027', time: 'All day', event: 'Classes Resume', category: 'School Event' },
+      { date: 'Jan 14, 2027', time: 'All day', event: 'Panda Express Dine to Donate', category: 'Family Event' },
+      { date: 'Jan 18, 2027', time: 'All day', event: 'Martin Luther King Jr. Day — No School', category: 'No School' }
+    ]
+  },
+  {
+    month: 'February 2027',
+    events: [
+      { date: 'Feb 15, 2027', time: 'All day', event: 'Presidents Day — No School', category: 'No School' },
+      { date: 'Feb 23, 2027', time: 'All day', event: 'Krispy Kreme Fundraiser', category: 'Family Event' },
+      { date: 'Feb 25, 2027', time: 'All day', event: 'No School — Family Conferences', category: 'No School' }
+    ]
+  },
+  {
+    month: 'March 2027',
+    events: [
+      { date: 'Mar 21, 2027', time: 'All day', event: 'Chipotle Dine to Donate', category: 'Family Event' },
+      { date: 'Mar 24, 2027', time: 'All day', event: 'School Pictures', category: 'School Event' },
+      { date: 'Mar 29 – Mar 31, 2027', time: 'All day', event: 'Spring Break — No School', category: 'No School' }
+    ]
+  },
+  {
+    month: 'April 2027',
+    events: [
+      { date: 'Apr 1 – Apr 6, 2027', time: 'All day', event: 'Spring Break — No School', category: 'No School' },
+      { date: 'Apr 7, 2027', time: 'All day', event: 'Classes Resume', category: 'School Event' },
+      { date: 'Apr 11, 2027', time: '12:00 PM – 8:00 PM', event: 'Cold Stone Fundraiser', category: 'Family Event' },
+      { date: 'Apr 14, 2027', time: 'All day', event: 'Picture Retakes', category: 'School Event' },
+      { date: 'Apr 29, 2027', time: '6:00 PM – 7:30 PM', event: 'Senior Capstones', category: 'School Event' }
+    ]
+  },
+  {
+    month: 'May 2027',
+    events: [
+      { date: 'May 4, 2027', time: 'All day', event: 'Chick-fil-A Fundraiser', category: 'Family Event' },
+      { date: 'May 12, 2027', time: 'All day', event: 'Senior Lunch', category: 'School Event' },
+      { date: 'May 20, 2027', time: '6:30 PM – 7:30 PM', event: 'Graduation', category: 'School Event' },
+      { date: 'May 27, 2027', time: 'Dismiss at 12:00 PM', event: 'Last Day of School', category: 'School Event' }
+    ]
+  }
+];
+
+const HANDBOOK_SECTIONS = [
+  {
+    title: 'Mission & Contact Information',
+    body: [
+      'Our mission is to BE better. Every day, we cultivate a culture that believes in meaningful education for all. We strive for visible learning that transfers to support each individual in meeting their personal goals through Perception, Connection, and Change.',
+      'Emergencies during school hours: Contact Larenda Scales at 314-580-8296. Non-emergencies: admin@benedicite.net.',
+      'School Hours: Monday, Tuesday, Wednesday, Thursday — 8:30 AM – 3:20 PM.'
+    ]
+  },
+  {
+    title: 'Arrival, Dismissal & Late Pick-Up Policy',
+    body: [
+      'Arrival (8:30 – 8:40 AM): Elementary Wing enters through the double doors to the left of the Portico when facing WUMC. Adolescent Wing enters through the main covered entrance once a Learning Guide is at the door. Doors lock at 8:40 AM; call/text 314-580-8296 after 8:40 AM.',
+      'Dismissal (3:20 – 3:30 PM): Elementary Wing dismisses through the double doors left of the Portico (parents come to the door). Adolescent Wing dismisses through the rear playground door (or main doors during rain).',
+      'Late Pick-Up Policy: All learners must be picked up by 3:30 PM. A $20 flat fee applies between 3:31 PM and 3:45 PM, plus $1 per additional minute after 3:45 PM (invoiced via SchoolCues).'
+    ]
+  },
+  {
+    title: 'Weather Closings, Absences & Holidays',
+    body: [
+      'Inclement Weather: BE follows Wentzville public school closing guidelines, plus SchoolCues alerts if staffing travel is unsafe.',
+      'Absences: Email admin@benedicite.net by 9:00 AM if your child will be absent. For extended vacations, notify both your child’s teacher and admin@benedicite.net.',
+      'Closed Holidays: Thanksgiving Break, Christmas Break, Martin Luther King Jr. Day, Presidents Day, Spring Break, Conference Day, and scheduled PD Days. Tuition is due in full for holiday weeks.'
+    ]
+  },
+  {
+    title: 'Health, Illness, First Aid & Medication',
+    body: [
+      'Keep your child home for fever of 100.4°F+ (must be fever-free 24 hours without medication) or vomiting/diarrhea (symptom-free 24 hours). A Doctor Note is required to return after severe earache/sore throat, undiagnosed rash/pink eye, contagious illness, or lice.',
+      'Immunization or signed exemption forms must be on file prior to the first day of the 2026–2027 school year. Ill children at school must be picked up within 1 hour of notification.',
+      'First Aid & Medication: A nurse is on campus 3 days each week alongside CPR/First Aid-certified staff. All medications (including vitamins) require a completed Medication Form, original labeled container, and direct handoff to a Learning Guide.'
+    ]
+  },
+  {
+    title: 'Meals, Birthdays & Nut-Free Elementary Wing',
+    body: [
+      'Students bring their own lunch, healthy snacks, and reusable water bottle daily. The Elementary Wing is strictly a nut-free environment.',
+      'Birthdays & Parties: Families may bring a class treat after checking with the teacher regarding classroom allergies.'
+    ]
+  },
+  {
+    title: 'Cell Phone Policy, Belongings & Dress Guidelines',
+    body: [
+      'Cell Phones: Per Missouri state law, student cell phone use during school hours is not permitted. Phones must stay in vehicles or turned off inside book bags. To reach a learner during the day, call Larenda (314-580-8296), Ms. Mary (314-239-6417), Ms. Jess (636-734-6608), or WUMC office (636-327-6377) in emergencies.',
+      'Personal Belongings: Pack an extra set of labeled clothes in a Ziploc bag and seasonal outdoor gear (gloves, hats, boots). Toys should stay at home.',
+      'Dress Guidelines: Clothing should cover chest/midriff, mid-thigh length for shorts/skirts, no visible undergarments, and no inappropriate graphics.'
+    ]
+  },
+  {
+    title: 'Property Expectations, Safety & Anti-Bullying Policy',
+    body: [
+      'Shared WUMC & BE Spaces: Students and families treat all classrooms, playgrounds, and materials with care. Accidental damage must be reported immediately; families may be billed for intentional or repeated negligent damage.',
+      'Zero Tolerance: Weapons, smoking, vaping, e-cigarettes, and all legal/illegal substances are strictly prohibited on campus. Authorized pick-up individuals must be listed in SchoolCues and present a driver’s license.',
+      'Anti-Bullying & Restorative Approach: BE prioritizes emotional and physical safety, proactive SEL, morning meetings, and restorative conferences focused on accountability, empathy, and healing.'
+    ]
+  },
+  {
+    title: 'Volunteers, PTO & Family Communication',
+    body: [
+      'Volunteers & PTO: Family volunteers complete a background check prior to campus participation. Join our PTO (admin@benedicite.net) to help plan celebrations, support guides, organize fundraisers, and build community.',
+      'Conferences & SchoolCues: Scheduled Family Conferences take place in February (additional conferences available anytime). All families must be enrolled in SchoolCues for announcements and Handbook Agreement verification.'
+    ]
+  },
+  {
+    title: '2026–2027 Tuition & Enrollment Policies',
+    body: [
+      'Primary – Elementary (4-day / Private option): $10,070.55 yearly.',
+      'Adolescent Middle – High School (4-day / Private option): $10,782.45 yearly. (Three-day homeschool status with record keeping and off-day work is available for the above prices.)',
+      'Sibling Discounts & Billing: 5% discount for 2nd child, 10% for 3rd child, 15% for 4th child. Fee-free ACH payments in SchoolCues (credit card fees apply; $25 late fee after 10 days). Withdrawal requires 2 weeks’ written notice; tuition is non-refundable unless the spot is filled.'
     ]
   }
 ];
@@ -436,6 +569,7 @@ function BuiltInResourcesView({ onSelectSection }) {
   const [parentEmail, setParentEmail] = useState('');
   const [parentMessage, setParentMessage] = useState('');
   const [sentNotice, setSentNotice] = useState(false);
+  const [activeDocModal, setActiveDocModal] = useState(null); // 'calendar' | 'handbook' | null
 
   const handleParentRequestSubmit = (e) => {
     e.preventDefault();
@@ -479,19 +613,18 @@ function BuiltInResourcesView({ onSelectSection }) {
                 2026-2027 School Calendar and Happenings
               </h2>
               <p className="text-sm text-be-ink/85 leading-relaxed">
-                Our intentional four-day on-campus schedule (<strong>Monday – Thursday, 8:30 AM – 3:20 PM</strong>) preserves Fridays for family adventures, deep creative projects, and rest. View session dates, breaks, and community happenings below.
+                Our intentional four-day on-campus schedule (<strong>Monday – Thursday, 8:30 AM – 3:20 PM</strong>) preserves Fridays for family adventures, deep creative projects, and rest. Open the full 2026–2027 schedule of school events, fundraisers, breaks, and graduation below.
               </p>
             </div>
             <div className="pt-2">
-              <a
-                href="/documents/2026-2027-School-Calendar.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={() => setActiveDocModal('calendar')}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-be-ocean text-be-cream text-xs font-bold uppercase tracking-wider hover:bg-be-oceanDark transition"
               >
-                Open 2026–2027 Calendar (PDF)
+                Open 2026–2027 Calendar & Happenings
                 <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+              </button>
             </div>
           </div>
 
@@ -503,23 +636,22 @@ function BuiltInResourcesView({ onSelectSection }) {
                 Family Handbook and Mosaic Guide
               </h2>
               <p className="text-sm text-be-ink/85 leading-relaxed">
-                Detailed overview of studio culture, restorative communication, wellness guidelines, and how we document student mastery across the year.
+                Complete 2026–2027 Family Handbook covering arrival & dismissal, health & wellness policies, cell phone & dress guidelines, restorative anti-bullying practices, PTO involvement, and tuition details.
               </p>
             </div>
             <div className="pt-2">
-              <a
-                href="/documents/Family-Handbook-and-Mosaic-Guide.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={() => setActiveDocModal('handbook')}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-be-teal text-white text-xs font-bold uppercase tracking-wider hover:brightness-95 transition"
               >
-                Open Family Handbook & Mosaic Guide (PDF)
+                Open 2026–2027 Family Handbook
                 <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+              </button>
             </div>
           </div>
 
-          {/* Card 3: Parent Information request and Resources (Open Submission Form to admin@benedicite.net) */}
+          {/* Card 3: Parent Information request and Resources */}
           <div className="bg-white border-2 border-be-sand rounded-3xl p-7 shadow-sm flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <Users className="w-8 h-8 text-be-gold" />
@@ -593,6 +725,8 @@ function BuiltInResourcesView({ onSelectSection }) {
                 <a href="mailto:admin@benedicite.net" className="text-be-ocean font-semibold underline">
                   admin@benedicite.net
                 </a>
+                <br />
+                School Hours Emergency Line: <strong>314-580-8296</strong> (Ms. Larenda)
               </p>
             </div>
             <div className="pt-2">
@@ -607,6 +741,119 @@ function BuiltInResourcesView({ onSelectSection }) {
           </div>
         </div>
       </div>
+
+      {/* FULL ATTACHED DOCUMENT MODAL (CALENDAR OR FAMILY HANDBOOK) */}
+      {activeDocModal && (
+        <div
+          className="fixed inset-0 z-50 bg-be-oceanDark/70 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setActiveDocModal(null)}
+        >
+          <div
+            className="bg-be-cream border-2 border-be-sand rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="flex items-center justify-between gap-4 px-6 py-4 bg-white border-b border-be-sand">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-widest text-be-teal">
+                  Benedicite Education · Official 2026–2027 Document
+                </p>
+                <h3 className="font-editorial text-xl sm:text-2xl font-bold text-be-oceanDark">
+                  {activeDocModal === 'calendar'
+                    ? '2026-2027 School Calendar and Happenings'
+                    : 'Family Handbook and Mosaic Guide (2026–2027)'}
+                </h3>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-be-sage text-be-teal text-xs font-bold hover:bg-be-teal hover:text-white transition"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  Print / Save PDF
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveDocModal(null)}
+                  className="p-2 rounded-full bg-be-parchment text-be-oceanDark hover:bg-be-sand transition"
+                  aria-label="Close document"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Modal Scrollable Body */}
+            <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
+              {activeDocModal === 'calendar' ? (
+                <>
+                  <p className="text-sm text-be-ink/85">
+                    All times listed in Central Time. Regular on-campus hours are Monday–Thursday, 8:30 AM – 3:20 PM.
+                  </p>
+                  {CALENDAR_2026_2027.map((group) => (
+                    <div
+                      key={group.month}
+                      className="bg-white border border-be-sand rounded-2xl overflow-hidden shadow-sm"
+                    >
+                      <div className="px-5 py-3 bg-be-ocean text-be-cream font-editorial font-bold text-lg">
+                        {group.month}
+                      </div>
+                      <div className="divide-y divide-be-sand/70">
+                        {group.events.map((ev, i) => (
+                          <div
+                            key={i}
+                            className="px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm"
+                          >
+                            <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+                              <span className="font-bold text-be-oceanDark min-w-[165px]">
+                                {ev.date}
+                              </span>
+                              <span className="text-be-ink font-medium">{ev.event}</span>
+                            </div>
+                            <div className="flex items-center gap-3 shrink-0">
+                              <span className="text-xs text-be-muted">{ev.time}</span>
+                              <span
+                                className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                                  ev.category === 'No School'
+                                    ? 'bg-be-goldLight/40 text-be-oceanDark'
+                                    : ev.category === 'Family Event'
+                                    ? 'bg-be-sage text-be-teal'
+                                    : 'bg-be-mist text-be-ocean'
+                                }`}
+                              >
+                                {ev.category}
+                              </span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </>
+              ) : (
+                <>
+                  {HANDBOOK_SECTIONS.map((sec, idx) => (
+                    <div
+                      key={idx}
+                      className="bg-white border border-be-sand rounded-2xl p-6 space-y-2.5 shadow-sm"
+                    >
+                      <h4 className="font-editorial text-xl font-bold text-be-oceanDark">
+                        {sec.title}
+                      </h4>
+                      {sec.body.map((para, pIdx) => (
+                        <p key={pIdx} className="text-sm text-be-ink/85 leading-relaxed">
+                          {para}
+                        </p>
+                      ))}
+                    </div>
+                  ))}
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
