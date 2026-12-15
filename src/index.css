@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #FAF7F0;
+    color: #1C2B33;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+}
+
+.watercolor-wash-teal {
+  background: radial-gradient(circle at 18% 25%, rgba(79, 163, 165, 0.22), transparent 55%),
+              radial-gradient(circle at 82% 75%, rgba(46, 125, 107, 0.18), transparent 55%),
+              #FAF7F0;
+}
+
+.watercolor-wash-gold {
+  background: radial-gradient(circle at 80% 20%, rgba(217, 155, 38, 0.16), transparent 50%),
+              radial-gradient(circle at 20% 80%, rgba(79, 163, 165, 0.16), transparent 55%),
+              #F3EDE0;
+}
+
+.mosaic-tile {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease, opacity 0.25s ease;
+  transform-origin: center;
+  cursor: pointer;
+}
+
+.mosaic-tile:hover {
+  transform: scale(1.045);
+  filter: brightness(1.08);
+}
