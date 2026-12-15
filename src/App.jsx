@@ -1123,9 +1123,11 @@ export default function App() {
           </section>
         )}
 
-        {/* PROGRAMS VIEW */}
+        {/* PROGRAMS VIEW (Transparent wrapper so ambient gradient shines through) */}
         {activeSection === 'programs' && (
-          <ProgramsGrid onSelectSection={handleSelectSection} />
+          <div className="[&>section]:!bg-transparent [&>div]:!bg-transparent">
+            <ProgramsGrid onSelectSection={handleSelectSection} />
+          </div>
         )}
 
         {/* LEARNING MAPS VIEW */}
@@ -1182,52 +1184,4 @@ export default function App() {
                   <h3 className="font-editorial text-xl font-bold text-be-oceanDark">
                     Running Club & Movement
                   </h3>
-                  <p className="mt-2 text-sm text-be-ink/80 leading-relaxed">
-                    Goal-setting, endurance, physical wellness, and joyful outdoor play built into the rhythm of our four-day school week.
-                  </p>
-                </div>
-
-                <div className="glossy-panel rounded-3xl p-7">
-                  <BookOpen className="w-8 h-8 text-be-teal mb-3" />
-                  <h3 className="font-editorial text-xl font-bold text-be-oceanDark">
-                    American Sign Language (ASL)
-                  </h3>
-                  <p className="mt-2 text-sm text-be-ink/80 leading-relaxed">
-                    Expressive communication, visual language fluency, and inclusive community connection across age levels.
-                  </p>
-                </div>
-
-                <div className="glossy-panel rounded-3xl p-7">
-                  <HandHeart className="w-8 h-8 text-be-ocean mb-3" />
-                  <h3 className="font-editorial text-xl font-bold text-be-oceanDark">
-                    Service & Community Stewardship
-                  </h3>
-                  <p className="mt-2 text-sm text-be-ink/80 leading-relaxed">
-                    Learner-led service projects, peer mentorship, and meaningful partnerships throughout Wentzville and St. Charles County.
-                  </p>
-                </div>
-
-                <div className="glossy-panel rounded-3xl p-7">
-                  <Users className="w-8 h-8 text-be-gold mb-3" />
-                  <h3 className="font-editorial text-xl font-bold text-be-oceanDark">
-                    Student Leadership & Governance
-                  </h3>
-                  <p className="mt-2 text-sm text-be-ink/80 leading-relaxed">
-                    Daily community circles, conflict resolution, and authentic voice in shaping studio agreements and school-wide traditions.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* RESOURCES VIEW */}
-        {activeSection === 'resources' && (
-          <BuiltInResourcesView onSelectSection={handleSelectSection} />
-        )}
-      </main>
-
-      <Footer onSelectSection={handleSelectSection} />
-    </div>
-  );
-}
+                  <p className="mt-2 text-sm text-be-ink/8
