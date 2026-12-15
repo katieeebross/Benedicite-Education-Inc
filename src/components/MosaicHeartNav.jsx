@@ -55,8 +55,8 @@ const FALLBACK_SECTIONS = [
 
 /* Coordinates for floating hover callout over each region */
 const HOVER_CALLOUT_POSITIONS = {
-  'our-story': { top: '10%', left: '28%' },
-  programs: { top: '10%', left: '72%' },
+  'our-story': { top: '11%', left: '28%' },
+  programs: { top: '11%', left: '72%' },
   'learning-maps': { top: '40%', left: '50%' },
   'student-life': { top: '53%', left: '24%' },
   resources: { top: '53%', left: '76%' },
@@ -66,34 +66,34 @@ const HOVER_CALLOUT_POSITIONS = {
 /* Color-matched translucent backing tones for each mosaic cluster */
 const REGION_BADGE_TONES = {
   'our-story': {
-    bg: 'rgba(12, 74, 126, 0.54)',
-    bgHover: 'rgba(12, 74, 126, 0.84)',
-    border: 'rgba(250, 247, 240, 0.45)'
+    bg: 'rgba(12, 74, 126, 0.56)',
+    bgHover: 'rgba(12, 74, 126, 0.88)',
+    border: 'rgba(250, 247, 240, 0.48)'
   },
   programs: {
-    bg: 'rgba(30, 104, 92, 0.54)',
-    bgHover: 'rgba(30, 104, 92, 0.84)',
-    border: 'rgba(250, 247, 240, 0.45)'
+    bg: 'rgba(30, 104, 92, 0.56)',
+    bgHover: 'rgba(30, 104, 92, 0.88)',
+    border: 'rgba(250, 247, 240, 0.48)'
   },
   'learning-maps': {
-    bg: 'rgba(46, 125, 92, 0.54)',
-    bgHover: 'rgba(46, 125, 92, 0.84)',
-    border: 'rgba(250, 247, 240, 0.45)'
+    bg: 'rgba(46, 125, 92, 0.56)',
+    bgHover: 'rgba(46, 125, 92, 0.88)',
+    border: 'rgba(250, 247, 240, 0.48)'
   },
   'student-life': {
-    bg: 'rgba(17, 125, 142, 0.54)',
-    bgHover: 'rgba(17, 125, 142, 0.84)',
-    border: 'rgba(250, 247, 240, 0.45)'
+    bg: 'rgba(17, 125, 142, 0.56)',
+    bgHover: 'rgba(17, 125, 142, 0.88)',
+    border: 'rgba(250, 247, 240, 0.48)'
   },
   resources: {
-    bg: 'rgba(21, 107, 140, 0.54)',
-    bgHover: 'rgba(21, 107, 140, 0.84)',
-    border: 'rgba(250, 247, 240, 0.45)'
+    bg: 'rgba(21, 107, 140, 0.56)',
+    bgHover: 'rgba(21, 107, 140, 0.88)',
+    border: 'rgba(250, 247, 240, 0.48)'
   },
   admissions: {
-    bg: 'rgba(10, 62, 107, 0.56)',
-    bgHover: 'rgba(10, 62, 107, 0.86)',
-    border: 'rgba(250, 247, 240, 0.45)'
+    bg: 'rgba(10, 62, 107, 0.58)',
+    bgHover: 'rgba(10, 62, 107, 0.88)',
+    border: 'rgba(250, 247, 240, 0.48)'
   }
 };
 
@@ -156,25 +156,24 @@ function IntegratedMosaicLabel({ x, y, lines, sectionId, isHighlighted }) {
           transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)'
         }}
       >
-        {/* Color-matched translucent stained-glass backing */}
         <ellipse
           cx="0"
           cy={lines.length > 1 ? 2 : -1}
-          rx={lines.length > 1 ? 43 : 47}
-          ry={lines.length > 1 ? 21 : 15}
+          rx={lines.length > 1 ? 46 : 50}
+          ry={lines.length > 1 ? 22 : 16}
           fill={isHighlighted ? tone.bgHover : tone.bg}
           stroke={isHighlighted ? '#F6C84C' : tone.border}
-          strokeWidth={isHighlighted ? '1.6' : '0.9'}
+          strokeWidth={isHighlighted ? '1.8' : '1'}
           style={{ transition: 'fill 200ms ease, stroke 200ms ease' }}
         />
 
         {lines.map((line, index) => {
           const yOffset =
             lines.length === 1
-              ? 4
+              ? 4.5
               : index === 0
-              ? -3
-              : 12;
+              ? -3.5
+              : 13;
           return (
             <text
               key={index}
@@ -182,13 +181,13 @@ function IntegratedMosaicLabel({ x, y, lines, sectionId, isHighlighted }) {
               y={yOffset}
               textAnchor="middle"
               fill={isHighlighted ? '#F9D978' : '#FAF7F0'}
-              fontSize="12.5"
+              fontSize="13.5"
               fontWeight="800"
               letterSpacing="0.04em"
               style={{
                 paintOrder: 'stroke',
                 stroke: 'rgba(10, 35, 56, 0.65)',
-                strokeWidth: '2px',
+                strokeWidth: '2.2px',
                 strokeLinejoin: 'round'
               }}
             >
@@ -239,7 +238,7 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
       style: {
         opacity: isDimmed ? 0.52 : 1,
         filter: isHighlighted
-          ? 'brightness(1.14) drop-shadow(0px 6px 14px rgba(20,83,116,0.34))'
+          ? 'brightness(1.14) drop-shadow(0px 8px 18px rgba(20,83,116,0.34))'
           : 'none',
         transform: isHighlighted ? 'scale(1.02)' : 'scale(1)',
         transformOrigin: '340px 210px'
@@ -259,41 +258,44 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
   const calloutPos = hoveredId ? HOVER_CALLOUT_POSITIONS[hoveredId] : null;
 
   return (
-    <div className="relative bg-be-cream/90 backdrop-blur-sm border-2 border-be-sand rounded-[2.25rem] p-5 sm:p-7 shadow-md overflow-hidden">
+    <div className="relative bg-be-cream/95 backdrop-blur-md border-2 border-be-sand rounded-[2.75rem] p-6 sm:p-10 lg:p-12 shadow-xl overflow-hidden">
+      {/* Ambient watercolor corner glows */}
       <div
-        className="pointer-events-none absolute -top-12 -left-12 w-44 h-44 rounded-full opacity-35 blur-2xl"
+        className="pointer-events-none absolute -top-16 -left-16 w-64 h-64 rounded-full opacity-40 blur-3xl"
         style={{ background: 'radial-gradient(circle, #4FA3A5, transparent 70%)' }}
       />
       <div
-        className="pointer-events-none absolute -bottom-12 -right-12 w-44 h-44 rounded-full opacity-35 blur-2xl"
+        className="pointer-events-none absolute -bottom-16 -right-16 w-64 h-64 rounded-full opacity-40 blur-3xl"
         style={{ background: 'radial-gradient(circle, #145374, transparent 70%)' }}
       />
 
-      <div className="flex items-center justify-between gap-2 mb-2">
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-be-teal">
-          <Sparkles className="w-3.5 h-3.5 text-be-gold" />
-          Interactive Mosaic Map
+      {/* Top Interactive Navigation Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-be-sand/80">
+        <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-be-teal">
+          <Sparkles className="w-4 h-4 text-be-gold" />
+          Interactive BE Mosaic Navigation
         </span>
-        <span className="text-[11px] font-semibold text-be-ocean">
-          Select any mosaic cluster
+        <span className="text-xs sm:text-sm font-semibold text-be-ocean">
+          Click any section of the heart to explore
         </span>
       </div>
 
-      <div className="relative w-full max-w-[540px] mx-auto">
+      {/* Hero-Scale Centered Stained-Glass Heart SVG */}
+      <div className="relative w-full max-w-[780px] mx-auto my-2">
         {/* Floating On-Heart Hover Callout Badge */}
         {hoveredDetails && calloutPos && (
           <div
             className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-1/2 transition-all duration-200"
             style={{ top: calloutPos.top, left: calloutPos.left }}
           >
-            <div className="bg-be-oceanDark/95 text-be-cream backdrop-blur-md border-2 border-be-gold shadow-xl rounded-2xl px-3.5 py-2 text-center min-w-[175px] max-w-[225px]">
+            <div className="bg-be-oceanDark/95 text-be-cream backdrop-blur-md border-2 border-be-gold shadow-2xl rounded-2xl px-4 py-2.5 text-center min-w-[190px] max-w-[245px]">
               <p className="text-[10px] font-bold uppercase tracking-widest text-be-goldLight">
-                Open Page →
+                Explore Section →
               </p>
-              <p className="font-editorial font-bold text-sm sm:text-base text-white leading-tight mt-0.5">
+              <p className="font-editorial font-bold text-base sm:text-lg text-white leading-tight mt-0.5">
                 {hoveredDetails.title}
               </p>
-              <p className="text-[11px] text-be-cream/90 leading-snug mt-0.5">
+              <p className="text-xs text-be-cream/90 leading-snug mt-0.5">
                 {hoveredDetails.subtitle}
               </p>
             </div>
@@ -500,21 +502,21 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
       </div>
 
       {/* Live Hover/Active Section Preview Bar */}
-      <div className="mt-3 pt-4 border-t border-be-sand flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="mt-4 pt-5 border-t border-be-sand flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/60 rounded-2xl p-4 sm:px-6">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span
-              className="w-3 h-3 rounded-full shrink-0"
+              className="w-3.5 h-3.5 rounded-full shrink-0"
               style={{ backgroundColor: activeDetails.color || '#145374' }}
             />
-            <h3 className="font-editorial text-lg sm:text-xl font-bold text-be-oceanDark">
+            <h3 className="font-editorial text-xl sm:text-2xl font-bold text-be-oceanDark">
               {activeDetails.title}
             </h3>
-            <span className="text-xs font-semibold text-be-teal">
+            <span className="text-xs sm:text-sm font-semibold text-be-teal">
               · {activeDetails.subtitle}
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-be-ink/80 mt-1">
+          <p className="text-sm sm:text-base text-be-ink/85 mt-1.5 leading-relaxed">
             {activeDetails.description}
           </p>
         </div>
@@ -522,10 +524,10 @@ export default function MosaicHeartNav({ activeSection, onSelectSection }) {
         <button
           type="button"
           onClick={() => onSelectSection(activeDetails.id)}
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-be-ocean text-be-cream text-xs font-bold uppercase tracking-wider hover:bg-be-oceanDark transition shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-be-ocean text-be-cream text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-be-oceanDark shadow-sm transition shrink-0"
         >
-          Open {activeDetails.title}
-          <ArrowRight className="w-3.5 h-3.5" />
+          Explore {activeDetails.title}
+          <ArrowRight className="w-4 h-4" />
         </button>
       </div>
     </div>
