@@ -1,8 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Menu, X, Compass, Sparkles } from 'lucide-react';
 
 export default function Navbar({ activeSection, onSelectSection }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mouseX, setMouseX] = useState(null);
+  const [clickedId, setClickedId] = useState(null);
+  const tabRefs = useRef([]);
 
   const navItems = [
     { id: 'our-story', label: 'Our Story' },
@@ -14,6 +17,8 @@ export default function Navbar({ activeSection, onSelectSection }) {
   ];
 
   const handleNav = (id) => {
+    setClickedId(id);
+    setTimeout(() => setClickedId(null), 260);
     onSelectSection(id);
     setMobileOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -24,6 +29,50 @@ export default function Navbar({ activeSection, onSelectSection }) {
       e.currentTarget.dataset.fallbackTried = 'true';
       e.currentTarget.src = '/BE-Mark-transparent.png';
     }
+  };
+
+  /* Calculate macOS Dock-style scale & vertical lift based on cursor distance */
+  const getDockTransform = (index, id) => {
+    const isClicked = clickedId === id;
+
+    if (mouseX === null) {
+      return {
+        transform: isClicked ? 'scale(0.94) translateY(0px)' : 'scale(1) translateY(0px)',
+        marginLeft: '0px',
+        marginRight: '0px'
+      };
+    }
+
+    const el = tabRefs.current[index];
+    if (!el) {
+      return { transform: 'scale(1) translateY(0px)' };
+    }
+
+    const rect = el.getBoundingClientRect();
+    const itemCenter = rect.left + rect.width / 2;
+    const distance = Math.abs(mouseX - itemCenter);
+    const maxDistance = 135; // Magnification falloff radius in px
+
+    if (distance >= maxDistance) {
+      return {
+        transform: 'scale(1) translateY(0px)',
+        marginLeft: '0px',
+        marginRight: '0px'
+      };
+    }
+
+    // Smooth cosine curve peaking at 1.26x magnification
+    const ratio = 1 - distance / maxDistance;
+    const smoothFactor = Math.sin((ratio * Math.PI) / 2);
+    const scale = isClicked ? 1.12 : 1 + smoothFactor * 0.26;
+    const liftY = -smoothFactor * 4.5;
+    const extraSpacing = smoothFactor * 6;
+
+    return {
+      transform: `translateY(${liftY.toFixed(1)}px) scale(${scale.toFixed(3)})`,
+      marginLeft: `${extraSpacing.toFixed(1)}px`,
+      marginRight: `${extraSpacing.toFixed(1)}px`
+    };
   };
 
   return (
@@ -47,7 +96,7 @@ export default function Navbar({ activeSection, onSelectSection }) {
         <button
           type="button"
           onClick={() => handleNav('home')}
-          className="flex items-center gap-3 group text-left"
+          className="flex items-center gap-3 group text-left shrink-0"
         >
           <div className="w-12 h-12 rounded-2xl bg-white border border-be-sand flex items-center justify-center p-1.5 shadow-sm group-hover:rotate-3 transition-transform">
             <img
@@ -72,24 +121,42 @@ export default function Navbar({ activeSection, onSelectSection }) {
           </div>
         </button>
 
-        {/* Desktop Quick Links */}
-        <nav className="hidden lg:flex items-center gap-7">
-          {navItems.map((item) => {
+        {/* Desktop MacBook Dock-Style Magnifying Quick Links */}
+        <nav
+          onMouseMove={(e) => setMouseX(e.clientX)}
+          onMouseLeave={() => setMouseX(null)}
+          className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-be-parchment/75 border border-be-sand/80 shadow-inner"
+          aria-label="Primary Navigation"
+        >
+          {navItems.map((item, idx) => {
             const isActive = activeSection === item.id;
+            const dockStyle = getDockTransform(idx, item.id);
+
             return (
               <button
                 key={item.id}
+                ref={(el) => {
+                  tabRefs.current[idx] = el;
+                }}
                 type="button"
                 onClick={() => handleNav(item.id)}
-                className={`text-sm font-medium transition-all relative py-1.5 px-2 rounded-lg ${
+                style={{
+                  ...dockStyle,
+                  transformOrigin: 'bottom center',
+                  transition:
+                    mouseX === null
+                      ? 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1), margin 220ms ease, background-color 180ms ease'
+                      : 'transform 75ms ease-out, margin 75ms ease-out, background-color 180ms ease'
+                }}
+                className={`text-sm font-medium relative py-1.5 px-3 rounded-xl whitespace-nowrap select-none ${
                   isActive
-                    ? 'text-be-ocean font-bold bg-be-mist/60'
-                    : 'text-be-ink/80 hover:text-be-ocean hover:bg-be-sand/30'
+                    ? 'text-be-ocean font-bold bg-be-cream shadow-sm border border-be-sand'
+                    : 'text-be-ink/85 hover:text-be-ocean hover:bg-be-cream/80'
                 }`}
               >
                 {item.label}
                 {isActive && (
-                  <span className="absolute bottom-0 left-1 right-1 h-0.5 bg-be-gold rounded-full" />
+                  <span className="absolute -bottom-0.5 left-2.5 right-2.5 h-0.5 bg-be-gold rounded-full" />
                 )}
               </button>
             );
@@ -97,7 +164,7 @@ export default function Navbar({ activeSection, onSelectSection }) {
         </nav>
 
         {/* CTA + Mobile Trigger */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={() => {
@@ -114,7 +181,7 @@ export default function Navbar({ activeSection, onSelectSection }) {
           <button
             type="button"
             onClick={() => handleNav('admissions')}
-            className="inline-flex items-center px-5 py-2.5 rounded-full bg-be-gold text-be-ink font-semibold text-sm shadow-sm hover:brightness-105 transition"
+            className="inline-flex items-center px-5 py-2.5 rounded-full bg-be-gold text-be-ink font-semibold text-sm shadow-sm hover:brightness-105 active:scale-95 transition"
           >
             Visit BE
           </button>
@@ -135,7 +202,7 @@ export default function Navbar({ activeSection, onSelectSection }) {
           <button
             type="button"
             onClick={() => handleNav('home')}
-            className={`block w-full text-left py-2 px-3 rounded-xl font-editorial text-lg ${
+            className={`block w-full text-left py-2 px-3 rounded-xl font-editorial text-lg transition-transform active:scale-95 ${
               activeSection === 'home'
                 ? 'bg-be-mist text-be-ocean font-bold'
                 : 'text-be-oceanDark hover:text-be-teal'
@@ -150,7 +217,7 @@ export default function Navbar({ activeSection, onSelectSection }) {
                 key={item.id}
                 type="button"
                 onClick={() => handleNav(item.id)}
-                className={`block w-full text-left py-2 px-3 rounded-xl font-editorial text-lg ${
+                className={`block w-full text-left py-2 px-3 rounded-xl font-editorial text-lg transition-transform active:scale-95 ${
                   isActive
                     ? 'bg-be-mist text-be-ocean font-bold border-l-4 border-be-gold'
                     : 'text-be-oceanDark hover:text-be-teal'
