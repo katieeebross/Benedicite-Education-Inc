@@ -8,9 +8,10 @@ export const SCHOOL_INFO = {
   missionStatement:
     "Through the student's interests, strengths and passions, we engage the student in learning. Through relevant, purposeful and meaningful work, we connect students to their roles in the world.",
   address: '725 Wall Street, Wentzville, MO 63385',
+  schoolHours: 'Monday – Thursday · 8:30 AM – 3:20 PM',
   email: 'admin@benedicite.net',
+  phone: '314-580-8296',
   website: 'benedicite.net',
-  // Optional: Paste your free Web3Forms or Formspree endpoint/key below to send directly without opening email client
   formEndpoint: '',
   tourSchedule: {
     personalTours: 'Mondays by appointment & Tue / Wed / Thu after school',
@@ -29,43 +30,56 @@ export const SCHOOL_INFO = {
   ]
 };
 
-export const CAMPUS_GALLERY = [
+export const FAMILY_RESOURCES = [
   {
-    src: '/images/hero-be-sign-students.jpg',
-    alt: 'Benedicite Education learners gathered around the mosaic campus sign',
-    caption: 'Our community at 725 Wall Street',
-    tag: 'Campus Community'
+    id: 'calendar',
+    title: '2026–2027 School Calendar',
+    badge: 'PDF · Dec 2026 – May 2027',
+    description:
+      'Complete schedule of school days, Winter & Spring Breaks, February Family Conferences, Senior Capstones, and Graduation (May 20, 2027).',
+    href: '/docs/BE-School-Calendar-2026-2027.pdf',
+    actionLabel: 'Open School Calendar (PDF)',
+    accentColor: 'border-be-ocean/30 bg-be-mist/60'
   },
   {
-    src: '/images/pk1-wooden-binoculars.jpg',
-    alt: 'Young BE learner exploring the outdoors with wooden binoculars',
-    caption: 'Wonder-driven outdoor exploration',
-    tag: 'Foundations'
+    id: 'handbook',
+    title: 'Family Handbook (2026–2027)',
+    badge: 'DOCX · Official Policies',
+    description:
+      'Arrival & dismissal procedures (Mon–Thu 8:30 AM–3:20 PM), health & wellness guidelines, tuition schedules, and restorative community standards.',
+    href: '/docs/BE-Family-Handbook-2026-2027.docx',
+    actionLabel: 'Download Family Handbook',
+    accentColor: 'border-be-teal/30 bg-be-sage/60'
   },
   {
-    src: '/images/elementary-tree-wonder.jpg',
-    alt: 'Elementary learner examining tree bark closely in nature',
-    caption: 'Noticing patterns in the natural world',
-    tag: 'Discovery'
+    id: 'mosaic-guide',
+    title: 'The BE Learning Mosaic Guide',
+    badge: 'PDF · Complete Framework',
+    description:
+      'Full visual guide to the BE Learner Continuum, Learner Profile, Individualized Learning Plan, Learning Anchors, BE Lenses, and Rings of Responsibility.',
+    href: '/docs/BE-Learning-Mosaic-Complete-Guide.pdf',
+    actionLabel: 'Open Mosaic Guide (PDF)',
+    accentColor: 'border-be-gold/40 bg-[#F5EBD6]/70'
   },
   {
-    src: '/images/middle-grocery-math.jpg',
-    alt: 'Middle school learners applying budgeting and math in a grocery store',
-    caption: 'Real-world math & life skills in action',
-    tag: 'Applied Learning'
-  },
-  {
-    src: '/images/highschool-accordion-music.jpg',
-    alt: 'High school student playing an accordion outdoors among autumn leaves',
-    caption: 'Music, passions & creative expression',
-    tag: 'Contribution'
-  },
-  {
-    src: '/images/student-mirror-joy.jpg',
-    alt: 'Smiling BE student working at a window desk with headphones',
-    caption: 'Joyful, self-directed learning',
-    tag: 'Learner Voice'
+    id: 'pto-involvement',
+    title: 'PTO & Family Partnership',
+    badge: 'Community & Volunteering',
+    description:
+      'Join our Parent Teacher Organization to help plan celebrations, support learning guides, organize fundraisers, and strengthen our community.',
+    href: 'mailto:admin@benedicite.net?subject=PTO%20%26%20Family%20Involvement',
+    actionLabel: 'Connect with PTO & Office',
+    accentColor: 'border-be-ocean/30 bg-be-parchment'
   }
+];
+
+export const UPCOMING_KEY_DATES = [
+  { date: 'Dec 17, 2026', event: 'Christmas Program (6:00 PM – 8:00 PM)', type: 'Family Event' },
+  { date: 'Dec 21 – Jan 4', event: 'Winter Break (Classes Resume Jan 5, 2027)', type: 'No School' },
+  { date: 'Feb 25, 2027', event: 'Family Conferences', type: 'No School' },
+  { date: 'Mar 29 – Apr 6', event: 'Spring Break (Classes Resume Apr 7, 2027)', type: 'No School' },
+  { date: 'Apr 29, 2027', event: 'Senior Capstones (6:00 PM – 7:30 PM)', type: 'School Event' },
+  { date: 'May 20 & 27, 2027', event: 'Graduation (May 20) & Last Day of School (May 27)', type: 'Milestone' }
 ];
 
 export const VISITOR_JOURNEYS = [
@@ -99,22 +113,22 @@ export const VISITOR_JOURNEYS = [
     badge: 'BE Community Hub',
     headline: 'Everything BE families need, gathered in one calm space.',
     summary:
-      'Partnering together across home and campus—access calendars, observation days, parent involvement opportunities, and guides for supporting your learner along the BE Continuum.',
+      'Partnering together across home and campus—access the 2026–2027 School Calendar, Family Handbook, observation days, and guides for supporting your learner along the BE Continuum.',
     highlights: [
       {
-        title: 'Family Resources & Handbooks',
-        detail: 'Quick access to forms, annual handbooks, and weekly community updates.'
+        title: '2026–2027 Handbook & School Calendar',
+        detail: 'Direct downloads for arrival/dismissal procedures, holiday breaks, and school events.'
       },
       {
         title: 'Parent Partnership & Conferences',
         detail: 'Track Individualized Learning Plans (ILPs), portfolios, and upcoming Public Exhibitions.'
       },
       {
-        title: 'Campus Calendar & Events',
-        detail: 'Stay connected with Thanksgiving Feast, Running Club, Farm days, and community gatherings.'
+        title: 'Environmental Learning & Community Gatherings',
+        detail: 'Stay connected with outdoor environmental days, PTO events, and student showcases.'
       }
     ],
-    primaryCta: { text: 'Jump to Family Resources', target: '#resources' },
+    primaryCta: { text: 'Open Family Resources', target: '#resources' },
     secondaryCta: { text: 'View Student Life', target: '#student-life' }
   },
   {
@@ -139,7 +153,7 @@ export const VISITOR_JOURNEYS = [
       }
     ],
     primaryCta: { text: 'Explore the Mosaic Framework', target: '#learning-maps' },
-    secondaryCta: { text: 'Connect With Our Team', target: '#contact' }
+    secondaryCta: { text: 'Download Complete Mosaic Guide', target: '#resources' }
   },
   {
     id: 'maps',
@@ -159,7 +173,7 @@ export const VISITOR_JOURNEYS = [
       },
       {
         title: 'Real-World Application',
-        detail: 'Replacing isolated memorization with authentic local investigations and projects.'
+        detail: 'Replacing isolated memorization with authentic local investigations and environmental projects.'
       }
     ],
     primaryCta: { text: 'Open Interactive Learning Maps', target: '#learning-maps' },
@@ -206,7 +220,7 @@ export const MOSAIC_SECTIONS = [
     subtitle: 'Life beyond the classroom',
     color: '#1D6B87',
     description:
-      'Farm learning, STL public art explorations, Running Club, ASL, Geometry City, service, wellness, and student leadership.'
+      'Environmental learning, STL public art explorations, Running Club, ASL, Geometry City, service, wellness, and student leadership.'
   },
   {
     id: 'resources',
@@ -214,7 +228,7 @@ export const MOSAIC_SECTIONS = [
     subtitle: 'Everything families need, all in one place',
     color: '#3B8E7A',
     description:
-      'Campus calendar, family forms, handbooks, blog stories, and professional learning guides.'
+      '2026–2027 School Calendar, Family Handbook, Learning Mosaic Guide, and PTO family involvement.'
   }
 ];
 
@@ -229,13 +243,12 @@ export const PROGRAMS = [
     accentBg: 'bg-be-sage',
     accentBorder: 'border-be-teal/30',
     tagColor: 'bg-be-teal text-white',
-    quote: '“Putting the play in kindergarten—building the roots of becoming through wonder, movement, and connection.”',
     description:
-      'Young learners explore materials, notice patterns, practice self-regulation, and build caring friendships in a warm, sensory-rich environment.',
+      'Putting the play in kindergarten—young learners explore materials, notice patterns, practice self-regulation, and build caring friendships in a warm, sensory-rich environment.',
     highlights: [
       'Hands-on Montessori & play-based discovery',
       'Co-regulation, calming routines & social-emotional care',
-      'Early number sense, storytelling & outdoor nature play'
+      'Early number sense, storytelling & outdoor environmental play'
     ]
   },
   {
@@ -248,9 +261,8 @@ export const PROGRAMS = [
     accentBg: 'bg-be-mist',
     accentBorder: 'border-be-ocean/25',
     tagColor: 'bg-be-ocean text-white',
-    quote: '“Guided growth, growing independence, reflection, and collaboration across real-world projects.”',
     description:
-      'Learners investigate wonder questions, build Geometry Cities, practice mastery-based math & literacy, and learn how they learn.',
+      'Guided growth, growing independence, reflection, and collaboration—learners investigate wonder questions, build Geometry Cities, and practice mastery-based math & literacy.',
     highlights: [
       'Individualized Learning Plans (ILPs) & executive function coaching',
       'Multidisciplinary projects like Geometry City & STL Public Art',
@@ -260,18 +272,17 @@ export const PROGRAMS = [
   {
     id: 'middle',
     ageBadge: 'Ages 12 – 14',
-    title: 'Middle School · Farm & Inquiry',
+    title: 'Middle School · Environmental & Inquiry',
     continuumPhase: 'Discovery → Contribution',
     image: '/images/middle-grocery-math.jpg',
     imageAlt: 'Middle school learners collaborating on a real-world grocery budgeting project',
     accentBg: 'bg-[#F5EBD6]',
     accentBorder: 'border-be-gold/40',
     tagColor: 'bg-be-gold text-be-ink',
-    quote: '“Why the Farm? Because real-world ecosystems teach responsibility, systems thinking, and purpose.”',
     description:
-      'Adolescents bridge hands-on environmental stewardship with deeper analytical lenses—examining Patterns, Cause & Effect, and Perspective.',
+      'Adolescents bridge hands-on environmental stewardship and real-world ecosystems with deeper analytical lenses—examining Patterns, Cause & Effect, and Perspective.',
     highlights: [
-      'Farm-based experiential learning & environmental stewardship',
+      'Environmental experiential learning & ecosystem stewardship',
       'Socratic discussions, peer collaboration & conflict repair',
       'Analysis-level mastery across sciences, humanities & math'
     ]
@@ -286,11 +297,10 @@ export const PROGRAMS = [
     accentBg: 'bg-be-parchment',
     accentBorder: 'border-be-ocean/30',
     tagColor: 'bg-be-oceanDark text-white',
-    quote: '“Transferring learning into purpose, leadership, self-direction, and impact beyond self.”',
     description:
-      'A new option for high school: learners design capstone engineering & field research, build authentic portfolios, and prepare for college and life.',
+      'Transferring learning into purpose, leadership, self-direction, and impact beyond self—learners design capstone engineering & environmental field research and build authentic portfolios.',
     highlights: [
-      'Capstone Engineering & Field Research diagnostics',
+      'Capstone Engineering & Environmental Field Research diagnostics',
       'Public Exhibitions of Learning & authentic graduation portfolios',
       'Flagship opportunities, internships & college/career mentorship'
     ]
@@ -377,7 +387,7 @@ export const LEARNING_MAP_PIECES = [
       'Instead of isolated annual boxes that reset every year, BE maps continuous growth tracks across Foundation, Application, Analysis, and Transfer bands.',
     pillars: [
       {
-        name: 'Real-World Inquiry Over Memorization',
+        name: 'Real-World Environmental Inquiry Over Memorization',
         detail: 'Instead of memorizing a water cycle diagram, learners map how urban growth affects St. Louis groundwater.'
       },
       {
@@ -432,7 +442,7 @@ export const LEARNING_MAP_PIECES = [
       },
       {
         name: 'World',
-        detail: 'How can my passions, citizenship, and learning help make the wider world better?'
+        detail: 'How can my passions, citizenship, and environmental stewardship help make the wider world better?'
       }
     ]
   }
@@ -440,7 +450,7 @@ export const LEARNING_MAP_PIECES = [
 
 export const CORE_VALUES = [
   { name: 'Curiosity', desc: "Igniting the fire for learning from each student's own questions and wonder." },
-  { name: 'Environment', desc: 'A safe, welcoming space built on respect of self, others, and shared community.' },
+  { name: 'Environment', desc: 'A safe, welcoming space built on respect of self, others, and the natural world.' },
   { name: 'Diversity', desc: 'Creating multiple avenues of learning that honor different minds and strengths.' },
   { name: 'Relevance', desc: 'Purposeful, meaningful work drawn from authentic interests and real-world needs.' },
   { name: 'Identity', desc: 'Helping each learner discover who they are within family, community, and world.' },
@@ -451,10 +461,10 @@ export const CORE_VALUES = [
 
 export const STUDENT_LIFE_STORIES = [
   {
-    category: 'Outdoor & Ecology',
-    title: 'Why the Farm & Nature Play',
+    category: 'Environmental & Ecology',
+    title: 'Environmental Learning & Nature Play',
     image: '/images/elementary-autumn-leaves.jpg',
-    excerpt: 'Hands-on stewardship, seasonal cycles, and joyful outdoor discovery beyond four classroom walls.'
+    excerpt: 'Hands-on environmental stewardship, seasonal cycles, and joyful outdoor discovery beyond four classroom walls.'
   },
   {
     category: 'Arts & Expression',
@@ -482,15 +492,15 @@ export const ADMISSIONS_FAQS = [
     a: 'BE is a support team, partner, and learning community for families who want a deeply personalized, mastery-based education without carrying the full weight of homeschooling alone. There are no rigid one-size-fits-all grade boxes.'
   },
   {
+    q: 'What are the regular school hours and weekly schedule?',
+    a: 'Full-day Elementary and Adolescent programs run Monday through Thursday from 8:30 AM to 3:20 PM (with arrival from 8:30–8:40 AM and dismissal from 3:20–3:30 PM). A 3-day homeschool option with record keeping and off-day work is also available.'
+  },
+  {
     q: 'How can our family visit the Wentzville campus?',
     a: 'We offer Personal Tours to meet the team and tour 725 Wall Street on Mondays by appointment and Tuesdays, Wednesdays, and Thursdays after school. We also host Student Visits and Parent Observation Days on T/W/Th during school hours.'
   },
   {
     q: 'What tuition payment options and family discounts are available?',
     a: 'Families can choose from 4 flexible payment schedules: Pay in Full, Pay per Semester, 9-Month Plan, or 12-Month Plan. We also offer multi-child discounts: 5% off for your 2nd child, 10% off for your 3rd child, and 15% off for your 4th+ child.'
-  },
-  {
-    q: 'How do you track academic progress without traditional letter-grade pressure?',
-    a: 'Every learner has an Individualized Learning Plan (ILP) synced to Missouri DESE Core Priority Competencies. Growth is documented through active portfolios, mentor conferences, reflection protocols, and Public Exhibitions of Learning.'
   }
 ];
