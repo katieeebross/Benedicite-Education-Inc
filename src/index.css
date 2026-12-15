@@ -27,6 +27,17 @@
               #F3EDE0;
 }
 
+/* Subtle stained-glass mosaic pattern overlay */
+.mosaic-bg-pattern {
+  background-image:
+    linear-gradient(135deg, rgba(20, 83, 116, 0.05) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(46, 125, 107, 0.05) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(79, 163, 165, 0.05) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(217, 155, 38, 0.04) 25%, transparent 25%);
+  background-position: 24px 0, 24px 0, 0 0, 0 0;
+  background-size: 48px 48px;
+}
+
 .mosaic-tile {
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease, opacity 0.25s ease;
   transform-origin: center;
