@@ -41,14 +41,6 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleFormSubmit} className="space-y-4">
-      {/* Hidden honeypot field to block spam bots */}
-      <input
-        type="checkbox"
-        name="botcheck"
-        className="hidden"
-        style={{ display: "none" }}
-      />
-
       <div>
         <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1">
           Parent / Guardian Name
