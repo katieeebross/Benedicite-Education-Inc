@@ -1,3 +1,4 @@
+import ContactForm from "./components/ContactForm";
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import MosaicHeartNav from './components/MosaicHeartNav';
