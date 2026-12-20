@@ -1135,7 +1135,7 @@ export default function App() {
                     className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
                   <div
-                    className="absolute inset-0 bg-white/80 backdrop-blur-[1px] transition-colors duration-300 group-hover:bg-white/70"
+                    className="absolute inset-0 bg-white/55 transition-colors duration-300 group-hover:bg-white/40"
                     aria-hidden="true"
                   />
                   <div className="relative z-10">
@@ -1158,7 +1158,7 @@ export default function App() {
                     className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
                   <div
-                    className="absolute inset-0 bg-white/80 backdrop-blur-[1px] transition-colors duration-300 group-hover:bg-white/70"
+                    className="absolute inset-0 bg-white/55 transition-colors duration-300 group-hover:bg-white/40"
                     aria-hidden="true"
                   />
                   <div className="relative z-10">
@@ -1181,7 +1181,7 @@ export default function App() {
                     className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
                   <div
-                    className="absolute inset-0 bg-white/80 backdrop-blur-[1px] transition-colors duration-300 group-hover:bg-white/70"
+                    className="absolute inset-0 bg-white/55 transition-colors duration-300 group-hover:bg-white/40"
                     aria-hidden="true"
                   />
                   <div className="relative z-10">
