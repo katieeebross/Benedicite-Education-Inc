@@ -10,7 +10,7 @@ export default function ContactForm() {
     setSubmitStatus(null);
 
     const formData = new FormData(e.target);
-    formData.append("access_key", "YOUR_ACCESS_KEY_HERE"); // <-- Paste your key here
+    formData.append("access_key", "1970aff6-9456-4937-b4e3-d1b46c91ef68");
     formData.append("subject", "New Benedicite Education Website Inquiry");
     formData.append("from_name", "Benedicite Education Website");
 
