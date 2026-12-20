@@ -44,7 +44,7 @@ const JOURNEY_PATHS = [
   {
     id: 'early-childhood',
     ageLabel: 'Ages 2½ – 6 (PK1)',
-    title: 'Primary Studio',
+    title: 'Primary Learning',
     summary:
       'Joyful sensory exploration, practical life independence, foundational literacy & numeracy, and outdoor discovery.',
     targetSection: 'programs',
@@ -53,7 +53,7 @@ const JOURNEY_PATHS = [
   {
     id: 'elementary',
     ageLabel: 'Ages 6 – 12',
-    title: 'Elementary Studio',
+    title: 'Elementary Learning',
     summary:
       'Multi-age project inquiry, Individualized Learning Plans, Geometry City, ASL, and mastery-based growth.',
     targetSection: 'programs',
@@ -73,7 +73,7 @@ const JOURNEY_PATHS = [
     ageLabel: 'Prospective Families',
     title: 'Schedule a Visit',
     summary:
-      'Walk our Wentzville studios at 725 Wall Street, observe learners in action, and explore tuition options.',
+      'Walk our Wentzville learning spaces at 725 Wall Street, observe learners in action, and explore tuition options.',
     targetSection: 'admissions',
     cta: 'Book a Personal Tour'
   }
@@ -89,7 +89,7 @@ const LEARNING_MAP_PILLARS = [
     highlights: [
       'Self-paced fluency in literacy, mathematics, and scientific reasoning',
       'No artificial ceilings or punitive letter-grade labels',
-      'Portfolio milestones celebrated with family and studio guides'
+      'Portfolio milestones celebrated with family and learning guides'
     ]
   },
   {
@@ -111,7 +111,7 @@ const LEARNING_MAP_PILLARS = [
     summary:
       'Big ideas are examined through multiple BE Lenses—historical, scientific, ethical, artistic, and ecological—anchoring knowledge in real-world meaning.',
     highlights: [
-      'Deep-dive studio quests connecting math, writing, and design',
+      'Deep-dive learning quests connecting math, writing, and design',
       'Field experiences throughout Wentzville and St. Louis',
       'Public exhibitions of student work each session'
     ]
@@ -119,11 +119,11 @@ const LEARNING_MAP_PILLARS = [
   {
     id: 'rings',
     title: 'Rings of Responsibility',
-    tag: 'Self · Studio · World',
+    tag: 'Self · Learning · World',
     summary:
-      'Character and leadership grow outward in concentric rings: caring for oneself, contributing to our studio community, and stewarding the wider world.',
+      'Character and leadership grow outward in concentric rings: caring for oneself, contributing to our learning community, and stewarding the wider world.',
     highlights: [
-      'Daily peer mentorship across multi-age studios',
+      'Daily peer mentorship across multi-age learning spaces',
       'Learner-led community agreements and conflict resolution',
       'Service learning and environmental stewardship projects'
     ]
@@ -276,7 +276,7 @@ function BuiltInJourneyFinder({ onSelectSection }) {
             Where Does Your Family’s Journey Begin?
           </h2>
           <p className="mt-3 text-sm sm:text-base text-be-ink/80">
-            Select your child’s stage or book a studio visit to explore how Benedicite Education personalizes learning from Primary through High School.
+            Select your child’s stage or book a learning visit to explore how Benedicite Education personalizes learning from Primary through High School.
           </p>
         </div>
 
@@ -386,7 +386,7 @@ function BuiltInLearningMapsView({ onSelectSection }) {
               onClick={() => onSelectSection('programs')}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-b from-be-teal to-be-ocean text-white font-bold text-xs uppercase tracking-wider shadow-sm hover:brightness-110 transition border border-white/30"
             >
-              See Age Studios
+              See Age Groups
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -465,7 +465,7 @@ function BuiltInAdmissionsView() {
             Choosing a School Should Feel Welcoming
           </h1>
           <p className="mt-4 text-base sm:text-lg text-be-ink/85 leading-relaxed">
-            Come walk our studios at 725 Wall Street in Wentzville, meet our guides, and see how learners thrive in a joyful four-day school week.
+            Come walk our learning spaces at 725 Wall Street in Wentzville, meet our guides, and see how learners thrive in a joyful four-day school week.
           </p>
         </div>
 
@@ -479,7 +479,7 @@ function BuiltInAdmissionsView() {
                 Schedule a Tour
               </h2>
               <p className="mt-2 text-sm text-be-ink/85 leading-relaxed">
-                Meet with our leadership team, observe multi-age studios in action, and share your child’s unique strengths and interests.
+                Meet with our leadership team, observe multi-age learning in action, and share your child’s unique strengths and interests.
               </p>
             </div>
 
@@ -1169,7 +1169,7 @@ export default function App() {
                       Trust
                     </h2>
                     <p className="mt-2 text-sm text-be-ink font-medium leading-relaxed">
-                      Learners co-create their goals, manage real studio responsibilities, and grow through meaningful freedom paired with supportive accountability.
+                      Learners co-create their goals, manage real learning responsibilities, and grow through meaningful freedom paired with supportive accountability.
                     </p>
                   </div>
                 </div>
@@ -1306,7 +1306,7 @@ export default function App() {
                     Student Leadership & Governance
                   </h3>
                   <p className="mt-2 text-sm text-be-ink/80 leading-relaxed">
-                    Daily community circles, conflict resolution, and authentic voice in shaping studio agreements and school-wide traditions.
+                    Daily community circles, conflict resolution, and authentic voice in shaping learning agreements and school-wide traditions.
                   </p>
                 </div>
               </div>
