@@ -552,7 +552,7 @@ function BuiltInAdmissionsView() {
                 >
                   Schedule My Personal Tour
                 </button>
-              </form>
+              <ContactForm />
             )}
           </div>
         </div>
@@ -701,7 +701,7 @@ function BuiltInResourcesView({ onSelectSection }) {
                     </span>
                   )}
                 </div>
-              </form>
+              <ContactForm />
             </div>
           </div>
 
