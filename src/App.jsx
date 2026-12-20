@@ -48,7 +48,9 @@ const JOURNEY_PATHS = [
     summary:
       'Joyful sensory exploration, practical life independence, foundational literacy & numeracy, and outdoor discovery.',
     targetSection: 'programs',
-    cta: 'Explore Primary (PK1)'
+    cta: 'Explore Primary (PK1)',
+    image: '/images/pk1-scarves.jpg',
+    imageAlt: 'Primary PK1 learners playing with scarves'
   },
   {
     id: 'elementary',
@@ -57,7 +59,9 @@ const JOURNEY_PATHS = [
     summary:
       'Multi-age project inquiry, Individualized Learning Plans, Geometry City, ASL, and mastery-based growth.',
     targetSection: 'programs',
-    cta: 'Explore Elementary'
+    cta: 'Explore Elementary',
+    image: '/images/elementary-math-beads.jpg',
+    imageAlt: 'Elementary learners working with math beads'
   },
   {
     id: 'adolescent',
@@ -66,7 +70,9 @@ const JOURNEY_PATHS = [
     summary:
       'Real-world leadership, Socratic seminars, internships, personalized high school pathways, and college/career readiness.',
     targetSection: 'programs',
-    cta: 'Explore Adolescent & HS'
+    cta: 'Explore Adolescent & HS',
+    image: '/images/highschool-be-sign.jpg',
+    imageAlt: 'High school learners by the BE sign'
   },
   {
     id: 'visit',
@@ -284,9 +290,23 @@ function BuiltInJourneyFinder({ onSelectSection }) {
           {JOURNEY_PATHS.map((path) => (
             <div
               key={path.id}
-              className="glossy-panel rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-0.5 transition duration-300"
+              className="glossy-panel rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-0.5 transition duration-300 relative overflow-hidden group min-h-[260px]"
             >
-              <div>
+              {path.image && (
+                <>
+                  <img
+                    src={path.image}
+                    alt={path.imageAlt}
+                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div
+                    className="absolute inset-0 bg-white/55 transition-colors duration-300 group-hover:bg-white/40"
+                    aria-hidden="true"
+                  />
+                </>
+              )}
+
+              <div className="relative z-10">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-be-ocean">
                   {path.id === 'visit' ? (
                     <Calendar className="w-3.5 h-3.5 text-be-gold" />
@@ -298,7 +318,7 @@ function BuiltInJourneyFinder({ onSelectSection }) {
                 <h3 className="font-editorial text-2xl font-bold text-be-oceanDark mt-2">
                   {path.title}
                 </h3>
-                <p className="mt-2.5 text-sm text-be-ink/85 leading-relaxed">
+                <p className="mt-2.5 text-sm text-be-ink font-medium leading-relaxed">
                   {path.summary}
                 </p>
               </div>
@@ -306,7 +326,7 @@ function BuiltInJourneyFinder({ onSelectSection }) {
               <button
                 type="button"
                 onClick={() => onSelectSection(path.targetSection)}
-                className="mt-6 inline-flex items-center justify-between w-full px-4 py-3 rounded-2xl bg-gradient-to-b from-be-ocean to-be-oceanDark text-be-cream text-xs font-bold uppercase tracking-wider shadow-sm hover:brightness-110 transition border border-white/25"
+                className="relative z-10 mt-6 inline-flex items-center justify-between w-full px-4 py-3 rounded-2xl bg-gradient-to-b from-be-ocean to-be-oceanDark text-be-cream text-xs font-bold uppercase tracking-wider shadow-sm hover:brightness-110 transition border border-white/25"
               >
                 <span>{path.cta}</span>
                 <ArrowRight className="w-4 h-4" />
