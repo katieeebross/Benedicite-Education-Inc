@@ -476,7 +476,7 @@ function BuiltInAdmissionsView() {
                 Step 1 · Experience BE
               </span>
               <h2 className="font-editorial text-2xl font-bold text-be-oceanDark mt-1">
-                Schedule a Personal Studio Tour
+                Schedule a Tour
               </h2>
               <p className="mt-2 text-sm text-be-ink/85 leading-relaxed">
                 Meet with our leadership team, observe multi-age studios in action, and share your child’s unique strengths and interests.
