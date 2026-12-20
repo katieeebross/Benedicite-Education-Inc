@@ -3,14 +3,33 @@ import { PROGRAMS, SCHOOL_INFO } from '../data/mosaicData';
 import { MosaicCornerCluster, MosaicCompassMedallion, MosaicNumberBadge } from './MosaicArt';
 import { Sprout, Sparkles, Clock, Users, Compass, CheckCircle2, ArrowRight } from 'lucide-react';
 
+const UPDATED_PROGRAM_PHOTOS = {
+  pk1: {
+    image: '/images/pk1-scarves.jpg',
+    imageAlt: 'PK1 learner joyfully tossing colorful scarves up in the air outdoors'
+  },
+  elementary: {
+    image: '/images/elementary-math-beads.jpg',
+    imageAlt: 'Elementary learners working together with Montessori math beads and number cards on a rug'
+  },
+  middle: {
+    image: '/images/middle-feather-wings.jpg',
+    imageAlt: 'Two middle school students smiling in front of a colorful feather wings art display'
+  },
+  highschool: {
+    image: '/images/highschool-be-sign.jpg',
+    imageAlt: 'High school students gathered around the Benedicite Education campus sign'
+  }
+};
+
 const FALLBACK_PROGRAMS = [
   {
     id: 'pk1',
     ageBadge: 'Ages 2½ – 6',
     title: 'PK1 · Play-Based Foundations',
     continuumPhase: 'Foundations',
-    image: '/images/pk1-archway-twins.jpg',
-    imageAlt: 'Two smiling PK1 learners sitting together under the brick campus archway',
+    image: UPDATED_PROGRAM_PHOTOS.pk1.image,
+    imageAlt: UPDATED_PROGRAM_PHOTOS.pk1.imageAlt,
     accentBg: 'bg-be-sage',
     accentBorder: 'border-be-teal/35',
     tagColor: 'bg-be-teal text-white',
@@ -27,8 +46,8 @@ const FALLBACK_PROGRAMS = [
     ageBadge: 'Ages 6 – 12',
     title: 'Elementary · Guided Discovery',
     continuumPhase: 'Discovery',
-    image: '/images/elementary-tree-wonder.jpg',
-    imageAlt: 'Elementary learner examining tree bark closely during outdoor science inquiry',
+    image: UPDATED_PROGRAM_PHOTOS.elementary.image,
+    imageAlt: UPDATED_PROGRAM_PHOTOS.elementary.imageAlt,
     accentBg: 'bg-be-mist',
     accentBorder: 'border-be-ocean/30',
     tagColor: 'bg-be-ocean text-white',
@@ -45,8 +64,8 @@ const FALLBACK_PROGRAMS = [
     ageBadge: 'Ages 12 – 14',
     title: 'Middle School · Environmental & Inquiry',
     continuumPhase: 'Discovery',
-    image: '/images/middle-grocery-math.jpg',
-    imageAlt: 'Middle school learners collaborating on a real-world grocery budgeting project',
+    image: UPDATED_PROGRAM_PHOTOS.middle.image,
+    imageAlt: UPDATED_PROGRAM_PHOTOS.middle.imageAlt,
     accentBg: 'bg-[#F5EBD6]',
     accentBorder: 'border-be-gold/45',
     tagColor: 'bg-be-gold text-be-ink',
@@ -63,8 +82,8 @@ const FALLBACK_PROGRAMS = [
     ageBadge: 'Ages 14 – 18',
     title: 'High School · Independent Transfer',
     continuumPhase: 'Contribution',
-    image: '/images/highschool-accordion-music.jpg',
-    imageAlt: 'High school student playing an accordion outdoors surrounded by autumn leaves',
+    image: UPDATED_PROGRAM_PHOTOS.highschool.image,
+    imageAlt: UPDATED_PROGRAM_PHOTOS.highschool.imageAlt,
     accentBg: 'bg-be-parchment',
     accentBorder: 'border-be-ocean/35',
     tagColor: 'bg-be-oceanDark text-white',
@@ -80,7 +99,12 @@ const FALLBACK_PROGRAMS = [
 
 export default function ProgramsGrid() {
   const [selectedPhase, setSelectedPhase] = useState('All');
-  const programList = Array.isArray(PROGRAMS) && PROGRAMS.length > 0 ? PROGRAMS : FALLBACK_PROGRAMS;
+  const rawList = Array.isArray(PROGRAMS) && PROGRAMS.length > 0 ? PROGRAMS : FALLBACK_PROGRAMS;
+  const programList = rawList.map((prog) =>
+    UPDATED_PROGRAM_PHOTOS[prog.id]
+      ? { ...prog, ...UPDATED_PROGRAM_PHOTOS[prog.id] }
+      : prog
+  );
 
   const filterTabs = [
     { id: 'All', label: 'All Communities (PK1–12)' },
@@ -164,19 +188,32 @@ export default function ProgramsGrid() {
                 <div className="bg-be-oceanDark" />
               </div>
 
-              {/* Program Photo Header */}
-              <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-be-ocean/10">
+              {/* Seamless Uncropped Program Photo Header */}
+              <div className="relative h-72 sm:h-80 w-full overflow-hidden bg-white/30">
+                {/* Ambient blurred backdrop so any photo shape fills edge-to-edge */}
+                <img
+                  src={prog.image}
+                  alt=""
+                  aria-hidden="true"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                  className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-45"
+                  loading="lazy"
+                />
+                {/* Soft gradient wash for badge legibility */}
+                <div className="absolute inset-0 bg-gradient-to-b from-be-oceanDark/25 via-transparent to-be-oceanDark/25 pointer-events-none" />
+                {/* Full uncropped photo */}
                 <img
                   src={prog.image}
                   alt={prog.imageAlt}
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';
                   }}
-                  className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
+                  className="relative z-10 w-full h-full object-contain p-2 drop-shadow-md transition-transform duration-500 hover:scale-[1.03]"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-be-oceanDark/60 via-be-oceanDark/10 to-transparent" />
-                <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+                <div className="absolute top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2">
                   <span className={`text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-sm ${prog.tagColor}`}>
                     {prog.ageBadge}
                   </span>
