@@ -1043,26 +1043,31 @@ export default function App() {
                       Connect · Trust · Evolve
                     </div>
 
-                    <h1 className="font-editorial text-3xl sm:text-4xl xl:text-[2.85rem] font-bold text-be-oceanDark leading-[1.28] tracking-tight">
-                      <span className="block">A school</span>
-                      <span className="block">experience that</span>
-                      <span className="block">grows</span>
-                      <span className="relative inline-block italic text-be-teal mt-1.5 pb-2.5 leading-[1.15]">
-                        like our learners.
-                        <svg
-                          viewBox="0 0 260 14"
-                          fill="none"
-                          preserveAspectRatio="none"
-                          className="absolute left-0 -bottom-0.5 w-full h-3 pointer-events-none"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M3 10.5C68 3.5 182 3.5 257 9.5"
-                            stroke="#D99B26"
-                            strokeWidth="4.5"
-                            strokeLinecap="round"
-                          />
-                        </svg>
+                    <h1 className="font-editorial text-2xl sm:text-3xl xl:text-[2.1rem] font-bold text-be-oceanDark leading-[1.26] tracking-tight space-y-1">
+                      <span className="block">An educational experience</span>
+                      <span className="block">
+                        driven to{' '}
+                        <span className="relative inline-block italic text-be-teal pb-2 pr-0.5 leading-[1.12]">
+                          BE BETTER
+                          <svg
+                            viewBox="0 0 260 14"
+                            fill="none"
+                            preserveAspectRatio="none"
+                            className="absolute left-0 -bottom-0.5 w-full h-2.5 sm:h-3 pointer-events-none"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M3 10.5C68 3.5 182 3.5 257 9.5"
+                              stroke="#D99B26"
+                              strokeWidth="4.5"
+                              strokeLinecap="round"
+                            />
+                          </svg>
+                        </span>
+                        —
+                      </span>
+                      <span className="block text-xl sm:text-2xl xl:text-[1.65rem] font-semibold text-be-oceanDark/95 leading-[1.3] pt-1">
+                        empowering every learner to grow with purpose, curiosity, and character.
                       </span>
                     </h1>
 
